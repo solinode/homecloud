@@ -136,6 +136,7 @@ func (st *queueState) wake() {
 
 type Service struct {
 	env    *svc.Env
+	attrMu sync.Mutex // held while a queue's attributes or tags are read, changed and stored
 	mu     sync.Mutex
 	queues map[string]*queueState
 	dirty  bool
@@ -1087,6 +1088,8 @@ func sameQueue(a, b Queue) bool {
 
 // setQueueAttributes updates a queue's attributes.
 func (s *Service) setQueueAttributes(authorize authorizer, name string, in attrsInput) (Queue, error) {
+	s.attrMu.Lock()
+	defer s.attrMu.Unlock()
 	q, err := s.getQueue(name)
 	if err != nil {
 		return q, err
