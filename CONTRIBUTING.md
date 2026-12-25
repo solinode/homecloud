@@ -26,7 +26,7 @@ if anything is unclear.
 
 | Tool | Needed for |
 | --- | --- |
-| Go 1.25+ (see `cli/go.mod`) | the server and CLI |
+| Go 1.26+ (see `cli/go.mod`) | the server and CLI |
 | Docker: Docker Engine, Docker Desktop or OrbStack | running HomeCloud and the Docker-backed tests |
 | Node.js 22+ and npm | the web console (optional if you only touch Go) |
 | AWS CLI v2 | AWS compatibility tests (skipped without it) |

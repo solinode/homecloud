@@ -895,3 +895,16 @@ func (s *Service) awsReplaceRouteTableAssociation(q *awsapi.Req) (any, error) {
 	}
 	return map[string]any{"newAssociationId": assoc, "associationState": map[string]any{"state": "associated"}}, nil
 }
+
+// awsDescribeVpcEndpoints reports no endpoints: HomeCloud has none, its APIs
+// are reachable from every VPC. Terraform lists them when a VPC cannot be
+// deleted yet, before it tries again.
+func (s *Service) awsDescribeVpcEndpoints(q *awsapi.Req) (any, error) {
+	if err := q.Authorize("ec2:DescribeVpcEndpoints", "*"); err != nil {
+		return nil, err
+	}
+	if ids := q.List("VpcEndpointId"); len(ids) > 0 {
+		return nil, core.Errf(http.StatusBadRequest, "InvalidVpcEndpointId.NotFound", "The Vpc Endpoint Id '%s' does not exist", ids[0])
+	}
+	return map[string]any{"vpcEndpointSet": awsapi.Items{}}, nil
+}

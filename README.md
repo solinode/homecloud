@@ -91,7 +91,7 @@ eval "$(docker exec homecloud homecloud aws-env)"   # point the AWS CLI at it
 
 HomeCloud starts its services as containers next to its own on the same Docker host; mounting the socket gives it control of that host, as running the binary does. See [Docker](docs/install-server.md#docker) in the server guide for exposing it, TLS and upgrades.
 
-Other ways to install: build from source with Go 1.25+ and Node.js 22+ (`make`, binary in `bin/homecloud`), or follow **[Install on a server](docs/install-server.md)** for a VPS or home server (system service, TLS, firewall, backups).
+Other ways to install: build from source with Go 1.26+ and Node.js 22+ (`make`, binary in `bin/homecloud`), or follow **[Install on a server](docs/install-server.md)** for a VPS or home server (system service, TLS, firewall, backups).
 
 ### In CI
 

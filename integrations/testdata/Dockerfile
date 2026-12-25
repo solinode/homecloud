@@ -7,7 +7,7 @@
 # and `docker exec CONTAINER homecloud aws-env` both work. HomeCloud drives the
 # host's Docker through the mounted socket and must run with host networking
 # (see docs/integrations.md).
-FROM golang:1.25-alpine AS build
+FROM golang:1.26-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

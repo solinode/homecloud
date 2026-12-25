@@ -76,6 +76,7 @@ func (s *Service) RegisterAWS() {
 		"ModifyNetworkInterfaceAttribute":      s.awsModifyNetworkInterfaceAttribute,
 		"CreateNatGateway":                     s.awsCreateNatGateway,
 		"DescribeNatGateways":                  s.awsDescribeNatGateways,
+		"DescribeVpcEndpoints":                 s.awsDescribeVpcEndpoints,
 		"DeleteNatGateway":                     s.awsDeleteNatGateway,
 	}
 	s.vpcOps(ops)
