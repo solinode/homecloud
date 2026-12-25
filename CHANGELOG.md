@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-26)
 
+Fast VMs on Apple Silicon Macs, verified CDK and Pulumi support, more AWS operations, and a fix for Terraform applies that hung on SQS queues.
+
+- **SQS: concurrent updates of a queue are no longer lost.** Terraform sets a queue's policy and redrive policy with two calls at the same time; one could undo the other, and the apply or destroy then waited 20 minutes and failed.
+- **Fast VM instances on Apple Silicon Macs:** with QEMU installed (`brew install qemu`), guests run on the Mac with Hypervisor.framework instead of being emulated inside Docker, and boot about 5 times faster. Networking, security groups, disks and snapshots still go through the VM's container. Chosen automatically; `serve --vm-accel auto|hvf|container|kvm|tcg` forces a backend. QEMU then runs on the host as the HomeCloud user, not in a container ([#132](https://github.com/solinode/homecloud/issues/132) tracks sandboxing it).
+- EC2: `DescribeVpcEndpoints` returns an empty list instead of failing; Terraform calls it when a VPC cannot be deleted yet.
+- The GitHub Action verifies the release's Sigstore signature, and all four Testcontainers modules hand out a `localhost` endpoint, so S3 Control calls resolve.
+- Dependencies updated to clear known vulnerabilities (gRPC, go-jose, compress, go-archive, Docker client, Next.js and others). Building from source and the Go Testcontainers module now need Go 1.26.
 - **CDK, Pulumi and SDK examples, verified:** [`examples/cdk/basic`](examples/cdk/basic/README.md) (`cdk bootstrap` with the default template, `cdk deploy`, `cdk diff`, `cdk destroy`; HomeCloud must be served over HTTPS because the bootstrap bucket policy denies plain HTTP), [`examples/pulumi/basic`](examples/pulumi/basic/README.md) (`pulumi up`, `preview`, `refresh`, `destroy` with a local backend) and [`examples/sdk`](examples/sdk) (JavaScript v3, Go v2, Java v2: S3, SQS, DynamoDB, STS), with configuration snippets in [docs/aws-compat.md](docs/aws-compat.md#sdks) (#99, #100, #101).
 - IAM: the AWS managed policy `AWSCloudFormationReadOnlyAccess`; policy, group and instance profile names may be up to 128 characters, as in AWS (users and roles stay at 64); the `aws:ResourceAccount` condition key is set (to the server's account) for users and role sessions.
 - Lambda: `LoggingConfig` (log group, `Text`/`JSON` format, application and system log levels) over the AWS API and in CloudFormation (`AWS::Lambda::Function` `LoggingConfig`, CDK's `logGroup`); it was ignored and logs always went to `/aws/lambda/<name>`. New runtimes `nodejs24.x`, `python3.14` and `java25`.

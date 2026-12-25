@@ -67,3 +67,14 @@ func TestNATGateways(t *testing.T) {
 	h.AWS(t, "ec2", "release-address", "--allocation-id", alloc)
 	h.AWS(t, "ec2", "delete-subnet", "--subnet-id", sn)
 }
+
+// Terraform lists a VPC's endpoints when its deletion hits a dependency.
+func TestDescribeVpcEndpoints(t *testing.T) {
+	h := liveHarness(t)
+	if eps := h.AWSJSON(t, "ec2", "describe-vpc-endpoints", "--filters", "Name=vpc-id,Values=vpc-1")["VpcEndpoints"].([]any); len(eps) != 0 {
+		t.Fatalf("endpoints: %v", eps)
+	}
+	if o, err := h.AWSErr(t, "ec2", "describe-vpc-endpoints", "--vpc-endpoint-ids", "vpce-1"); err == nil || !strings.Contains(o, "InvalidVpcEndpointId.NotFound") {
+		t.Fatalf("unknown endpoint: %v %s", err, o)
+	}
+}

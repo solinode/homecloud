@@ -95,3 +95,33 @@ func TestLongPollWakesOnSend(t *testing.T) {
 		t.Fatalf("long poll returned %v after %v", got, time.Since(start))
 	}
 }
+
+// Terraform sets a queue's policy and redrive policy with two concurrent calls;
+// neither may undo the other.
+func TestConcurrentSetQueueAttributes(t *testing.T) {
+	s := New(svctest.Env(t))
+	newQueue(t, s, Queue{Name: "dlq"})
+	newQueue(t, s, Queue{Name: "q"})
+	policy := `{"Version":"2012-10-17","Statement":[]}`
+	allow := func(string, string) error { return nil }
+	done := make(chan error, 1)
+	// The redrive policy's authorization runs between the read and the write of the queue.
+	during := func(string, string) error {
+		go func() {
+			_, err := s.setQueueAttributes(allow, "q", attrsInput{Policy: &policy})
+			done <- err
+		}()
+		time.Sleep(100 * time.Millisecond)
+		return nil
+	}
+	if _, err := s.setQueueAttributes(during, "q", attrsInput{Redrive: &Redrive{DeadLetterQueue: "dlq", MaxReceiveCount: 3}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	q, err := s.getQueue("q")
+	if err != nil || q.Policy == "" || q.Redrive == nil {
+		t.Fatalf("an update was lost: policy %q, redrive %v, %v", q.Policy, q.Redrive, err)
+	}
+}

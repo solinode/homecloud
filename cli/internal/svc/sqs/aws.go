@@ -621,6 +621,8 @@ func (s *Service) awsTagQueue(q *awsapi.Req) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	s.attrMu.Lock()
+	defer s.attrMu.Unlock()
 	_, err = store.Update(s.env.Store, cQueues, qu.Name, func(x *Queue) error {
 		if x.Tags == nil {
 			x.Tags = core.Tags{}
@@ -648,6 +650,8 @@ func (s *Service) awsUntagQueue(q *awsapi.Req) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	s.attrMu.Lock()
+	defer s.attrMu.Unlock()
 	_, err = store.Update(s.env.Store, cQueues, qu.Name, func(x *Queue) error {
 		for _, k := range in.TagKeys {
 			delete(x.Tags, k)
