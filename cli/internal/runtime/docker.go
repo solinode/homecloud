@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/http"
 	"strconv"
 	"strings"
 	"sync"
@@ -250,6 +251,16 @@ func (d *Docker) Remove(id string) error {
 	var noSuch *docker.NoSuchContainer
 	if errors.As(err, &noSuch) {
 		return nil
+	}
+	var api *docker.Error
+	if errors.As(err, &api) && api.Status == http.StatusConflict && strings.Contains(api.Message, "already in progress") {
+		// Another caller is removing it: done when it is gone.
+		for i := 0; i < 300; i++ {
+			if d.State(id) == "missing" {
+				return nil
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
 	}
 	return err
 }

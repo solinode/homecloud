@@ -5,6 +5,7 @@
 Fast VMs on Apple Silicon Macs, verified CDK and Pulumi support, more AWS operations, and a fix for Terraform applies that hung on SQS queues.
 
 - **SQS: concurrent updates of a queue are no longer lost.** Terraform sets a queue's policy and redrive policy with two calls at the same time; one could undo the other, and the apply or destroy then waited 20 minutes and failed.
+- **Load balancers: deleting one right after a listener change no longer leaves its container behind.** The container kept the VPC in use, so `terraform destroy` could wait 20 minutes on the VPC and fail.
 - **Fast VM instances on Apple Silicon Macs:** with QEMU installed (`brew install qemu`), guests run on the Mac with Hypervisor.framework instead of being emulated inside Docker, and boot about 5 times faster. Networking, security groups, disks and snapshots still go through the VM's container. Chosen automatically; `serve --vm-accel auto|hvf|container|kvm|tcg` forces a backend. QEMU then runs on the host as the HomeCloud user, not in a container ([#132](https://github.com/solinode/homecloud/issues/132) tracks sandboxing it).
 - EC2: `DescribeVpcEndpoints` returns an empty list instead of failing; Terraform calls it when a VPC cannot be deleted yet.
 - The GitHub Action verifies the release's Sigstore signature, and all four Testcontainers modules hand out a `localhost` endpoint, so S3 Control calls resolve.
