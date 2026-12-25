@@ -35,7 +35,7 @@
   gtag('js', new Date());
   gtag('config', 'G-SW07QRM18M');
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HomeCloud","description":"An open-source, self-hosted cloud that speaks the AWS APIs. Point Terraform, the AWS CLI and the SDKs at it; Lambda, RDS, EC2 and about 30 other services run as real containers and VMs on your own machine.","url":"https://homecloud.pages.dev/","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"0.5.0","license":"https://www.gnu.org/licenses/agpl-3.0.html","downloadUrl":"https://github.com/solinode/homecloud/releases/latest","codeRepository":"https://github.com/solinode/homecloud","image":"https://homecloud.pages.dev/images/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Solinode","url":"https://github.com/solinode"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HomeCloud","description":"An open-source, self-hosted cloud that speaks the AWS APIs. Point Terraform, the AWS CLI and the SDKs at it; Lambda, RDS, EC2 and about 30 other services run as real containers and VMs on your own machine.","url":"https://homecloud.pages.dev/","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"0.6.0","license":"https://www.gnu.org/licenses/agpl-3.0.html","downloadUrl":"https://github.com/solinode/homecloud/releases/latest","codeRepository":"https://github.com/solinode/homecloud","image":"https://homecloud.pages.dev/images/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Solinode","url":"https://github.com/solinode"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,9 +83,9 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <a class="pill" href="https://github.com/solinode/homecloud/releases/tag/v0.5.0">
-      <span class="pill-tag">v0.5.0</span>
-      <span class="pill-text">Signed releases, safe upgrades, Prometheus metrics</span>
+    <a class="pill" href="https://github.com/solinode/homecloud/releases/tag/v0.6.0">
+      <span class="pill-tag">v0.6.0</span>
+      <span class="pill-text">Fast VMs on Apple Silicon, CDK and Pulumi verified</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
@@ -255,8 +255,10 @@
           <tr><th scope="row">boto3</th><td><span class="badge ok">Tested</span></td><td>In CI, including Cognito SRP sign-in through pycognito.</td></tr>
           <tr><th scope="row">Terraform, OpenTofu</th><td><span class="badge ok">Tested</span></td><td>The stock <code>hashicorp/aws</code> provider, plus the nightly modules suite.</td></tr>
           <tr><th scope="row">CloudFormation</th><td><span class="badge ok">Tested</span></td><td>Stacks, change sets, updates with rollback, the boto3 waiters.</td></tr>
-          <tr><th scope="row">AWS CDK</th><td><span class="badge part">Partly</span></td><td>Synthesized templates deploy through change sets; <code>cdk deploy</code> end to end is not verified yet.</td></tr>
-          <tr><th scope="row">Other SDKs, Pulumi</th><td><span class="badge maybe">Expected</span></td><td>Same protocols and SigV4, but not covered by tests. Reports welcome.</td></tr>
+          <tr><th scope="row">AWS CDK</th><td><span class="badge ok">Verified</span></td><td>By hand: bootstrap, deploy, diff and destroy, with HomeCloud on HTTPS. Constructs that need custom resources do not deploy yet.</td></tr>
+          <tr><th scope="row">Pulumi</th><td><span class="badge ok">Verified</span></td><td>By hand: up, preview, refresh and destroy with <code>@pulumi/aws</code>.</td></tr>
+          <tr><th scope="row">JavaScript, Go, Java SDKs</th><td><span class="badge ok">Verified</span></td><td>S3, SQS, DynamoDB and STS, by hand.</td></tr>
+          <tr><th scope="row">Other SDKs</th><td><span class="badge maybe">Expected</span></td><td>Same protocols and SigV4, but not covered by tests. Reports welcome.</td></tr>
         </tbody>
       </table>
     </div>
@@ -276,7 +278,7 @@
         <div class="tile-text">
           <p class="tile-k">Compute</p>
           <h3>Instances you can shell into.</h3>
-          <p>EC2 instances are containers. Two images, Ubuntu 24.04 and Debian 12, boot real VMs under QEMU, with KVM when the host has it. EBS, AMIs, Auto Scaling, ECS (Fargate) and ECR too.</p>
+          <p>EC2 instances are containers. Two images, Ubuntu 24.04 and Debian 12, boot real VMs under QEMU, with KVM on Linux or Hypervisor.framework on Apple Silicon. EBS, AMIs, Auto Scaling, ECS (Fargate) and ECR too.</p>
         </div>
         <div class="crop crop-ec2"><img src="/images/ec2-instances.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="EC2 instances list with names, instance IDs, running or stopped state, instance types, images and private IPs."></div>
       </article>
@@ -386,7 +388,7 @@
       <div class="svc-wrap"><table class="svc">
         <thead><tr><th scope="col">Area</th><th scope="col">Services</th><th scope="col">What does the work</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Compute</th><td>EC2, EBS, AMIs, Auto Scaling, ECS (Fargate), ECR</td><td>Instances are containers you can shell into. Two images, Ubuntu 24.04 and Debian 12, boot real VMs under QEMU, with KVM when the host has it.</td></tr>
+          <tr><th scope="row">Compute</th><td>EC2, EBS, AMIs, Auto Scaling, ECS (Fargate), ECR</td><td>Instances are containers you can shell into. Two images, Ubuntu 24.04 and Debian 12, boot real VMs under QEMU, with KVM on Linux or Hypervisor.framework on Apple Silicon.</td></tr>
           <tr><th scope="row">Storage</th><td>S3, EFS</td><td>MinIO, with versioning, lifecycle, presigned URLs and bucket policies. EFS is Docker volumes.</td></tr>
           <tr><th scope="row">Databases</th><td>RDS, ElastiCache, DynamoDB</td><td>Real PostgreSQL, MySQL and MariaDB; Redis, Valkey and Memcached. DynamoDB with GSIs, transactions, PartiQL, TTL and streams.</td></tr>
           <tr><th scope="row">Serverless</th><td>Lambda, API Gateway (HTTP APIs), Step Functions</td><td>AWS's own Lambda runtime images. Versions, aliases, layers, function URLs, SQS and stream triggers.</td></tr>
