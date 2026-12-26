@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 (2026-12-26)
+
+Two fixes for rare timing bugs in 0.6.0.
+
+- **Load balancers: a new or changed one no longer shows as failed for a moment.** HomeCloud could rewrite nginx's configuration while nginx was still reading it, so nginx restarted; a CloudFormation update that looked right then was rolled back.
+- **Containers started at the same moment no longer race on the Docker API version lookup.** It now happens once, when HomeCloud connects to Docker.
+
 ## 0.6.0 (2026-12-26)
 
 Fast VMs on Apple Silicon Macs, verified CDK and Pulumi support, more AWS operations, and a fix for Terraform applies that hung on SQS queues.
