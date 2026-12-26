@@ -2,7 +2,7 @@ import type { Health, Subsystem, SystemStatus, WhoAmI } from "@/lib/types"
 import { unavailable, type DemoService } from "../engine"
 import { ACCOUNT, REGION, DAY, HOUR, MIN, hashStr } from "../util"
 
-const VERSION = "0.4.1"
+const VERSION = process.env.NEXT_PUBLIC_DEMO_VERSION || "dev" // the newest release in CHANGELOG.md, see next.config.mjs
 const LOADED = Date.now()
 const BASE_UPTIME = 12 * 24 * 3600 + 5 * 3600 + 1234
 
