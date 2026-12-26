@@ -75,6 +75,7 @@ cd console && npm ci && NEXT_PUBLIC_API_URL=http://127.0.0.1:8080 npm run dev   
 ```
 
 `make demo` builds the static demo console (sample data, no server) into `pages/demo/`.
+`scripts/screenshots.mjs` then retakes the README, website and social card images from it.
 
 To try your build without touching your normal installation, give it its own data directory:
 `./bin/homecloud serve --data-dir /tmp/hc-dev` (only one HomeCloud installation can own a Docker host
