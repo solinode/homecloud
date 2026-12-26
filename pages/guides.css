@@ -77,6 +77,8 @@
   .try { padding: 18px; }
   .try-actions .btn { flex: 1; justify-content: center; }
   .g-table th, .g-table td { padding: 10px 12px; }
+  .g-table table { font-size: 13.5px; }
+  .g-table tbody th { white-space: normal; min-width: 88px; }
   .related { margin-top: 64px; }
 }
 
