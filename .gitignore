@@ -27,6 +27,7 @@ go.work
 ### NextJS ###
 # dependencies
 /node_modules
+/site/node_modules
 /.pnp
 .pnp.js
 

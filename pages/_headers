@@ -1,0 +1,8 @@
+/demo/*
+  X-Robots-Tag: noindex
+
+/demo/
+  ! X-Robots-Tag
+
+/images/*
+  Cache-Control: public, max-age=86400

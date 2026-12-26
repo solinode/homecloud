@@ -175,7 +175,8 @@ credentials, so AWS tools work against HomeCloud:
 				region = core.DefaultRegion
 			}
 			vars := [][2]string{{"AWS_ENDPOINT_URL", client.AWSEndpoint(p.Endpoint)}, {"AWS_ACCESS_KEY_ID", p.AccessKeyID},
-				{"AWS_SECRET_ACCESS_KEY", p.SecretAccessKey}, {"AWS_REGION", region}}
+				{"AWS_SECRET_ACCESS_KEY", p.SecretAccessKey}, {"AWS_REGION", region},
+				{"AWS_DEFAULT_REGION", region}} // boto3 reads this one
 			if p.CAFile != "" {
 				vars = append(vars, [2]string{"AWS_CA_BUNDLE", p.CAFile})
 			}

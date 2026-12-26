@@ -6,7 +6,7 @@ PLATFORMS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 win
 DIST := dist
 WEB := cli/internal/web/dist
 
-.PHONY: all build console demo test vet release clean dev
+.PHONY: all build console demo site test vet release clean dev
 
 all: console build
 
@@ -19,6 +19,10 @@ console:
 	cd console && npm ci && npm run build
 	find $(WEB) -mindepth 1 ! -name .keep -exec rm -rf {} +
 	cp -R console/out/. $(WEB)/
+
+## site: build the website's guides, docs pages, sitemap and llms.txt into pages/ (sources: site/ and docs/)
+site:
+	cd site && npm ci --no-audit --no-fund && node build.mjs
 
 ## demo: build the static, server-less console demo into pages/demo/ (served at /demo/ by the landing page)
 demo:

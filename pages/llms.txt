@@ -1,0 +1,49 @@
+# HomeCloud
+
+> An open-source (AGPL-3.0), self-hosted cloud that speaks the AWS APIs. One Go binary runs about 30 AWS-compatible services on one Docker host, as real containers and VMs, with IAM enforced, a web console and persistent state. Use it as a private cloud for a homelab, research lab, campus or small team, or to build and test AWS code without an AWS account.
+
+Limits: one Docker host, one region (us-east-1), one account, no per-user quotas, and a subset of AWS's operations. First released in September 2026. Not affiliated with Amazon.
+
+## Run your own cloud
+
+- [Run your own cloud at home](https://homecloud.drk1rd.com/homelab-cloud/): One spare machine becomes storage, databases, functions, VMs and a console.
+- [Self-hosted AWS on your own server](https://homecloud.drk1rd.com/self-hosted-aws/): What maps to what, what is missing, and how it compares with Proxmox and OpenStack.
+- [A private cloud for a research lab](https://homecloud.drk1rd.com/research-lab-cloud/): Shared datasets, databases and compute, with access per project and data in house.
+- [A private cloud for a college or campus](https://homecloud.drk1rd.com/campus-private-cloud/): Student projects, department tools and AWS labs on hardware the college owns.
+- [Teach AWS without an AWS account](https://homecloud.drk1rd.com/teach-aws-without-aws-account/): College labs with an IAM user per student, the real CLI and no bills.
+- [Self-host S3, IAM and Lambda on your homelab](https://homecloud.drk1rd.com/self-hosted-s3-iam-lambda/): A home server or VPS with AWS APIs: install, expose it safely, back it up.
+- [Self-hosted RDS: databases on your own server](https://homecloud.drk1rd.com/self-hosted-rds-postgres/): PostgreSQL, MySQL and MariaDB with one command each, snapshots and Terraform.
+- [EC2-style virtual machines on your own hardware](https://homecloud.drk1rd.com/self-hosted-virtual-machines/): Ubuntu and Debian VMs, or lighter container instances, through the EC2 API.
+
+## Build and test without AWS
+
+- [Run Terraform against a local AWS](https://homecloud.drk1rd.com/terraform-local-aws/): The provider block, path-style S3, a full example stack and the modules that pass.
+- [Test IAM policies locally](https://homecloud.drk1rd.com/test-iam-policies-locally/): Allowed calls work, the rest return AccessDenied, and CloudTrail shows why.
+- [AWS integration tests in CI, without an AWS account](https://homecloud.drk1rd.com/aws-integration-tests-ci/): A GitHub Action, Testcontainers or the plain binary. No cloud credentials needed.
+- [Test AWS Lambda locally with real containers](https://homecloud.drk1rd.com/test-aws-lambda-locally/): AWS's runtime images, invoked with the AWS CLI or boto3, with SQS triggers and logs.
+- [Run AWS CDK and Pulumi locally](https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/): cdk bootstrap, deploy and destroy, or pulumi up, on your own machine.
+- [Run DynamoDB locally](https://homecloud.drk1rd.com/local-dynamodb/): Indexes, transactions, PartiQL, TTL, and streams that trigger functions.
+- [Run SQS and SNS locally](https://homecloud.drk1rd.com/local-sqs-sns/): Fan-out, filter policies, retries and dead-letter queues you can watch happen.
+
+## Compare
+
+- [HomeCloud vs AWS Emulator](https://homecloud.drk1rd.com/homecloud-vs-aws-emulator/): Amazon's own emulator is for test runs. HomeCloud is a cloud you keep running.
+- [AWS emulators and local clouds compared](https://homecloud.drk1rd.com/aws-emulators-compared/): AWS Emulator, LocalStack, Floci, MiniStack, moto and HomeCloud, by what you need.
+- [HomeCloud vs LocalStack](https://homecloud.drk1rd.com/homecloud-vs-localstack/): Side by side, including where LocalStack is the better pick.
+- [A LocalStack alternative with real compute](https://homecloud.drk1rd.com/localstack-alternative/): What changes when the engines behind the API are real, and what to check before you move.
+
+## Docs
+
+- [Install on a server](https://homecloud.drk1rd.com/docs/install-server/): From a fresh server to a cloud you reach over HTTPS.
+- [AWS compatibility reference](https://homecloud.drk1rd.com/docs/aws-compat/): Every service and operation, with the differences from AWS.
+- [Terraform module compatibility](https://homecloud.drk1rd.com/docs/compatibility/): Which terraform-aws-modules pass, tested nightly.
+- [Tests and CI](https://homecloud.drk1rd.com/docs/integrations/): The GitHub Action, Testcontainers, or the plain binary.
+- [Monitoring](https://homecloud.drk1rd.com/docs/monitoring/): Prometheus metrics, a Grafana dashboard and alert rules.
+- [Architecture](https://homecloud.drk1rd.com/docs/architecture/): What runs behind each service, and the limits.
+- [API reference](https://homecloud.drk1rd.com/docs/api/): Every native route and the IAM action that guards it.
+- [How HomeCloud compares](https://homecloud.drk1rd.com/docs/comparison/): Next to emulators, OpenStack and AWS itself.
+
+## Source
+
+- [GitHub](https://github.com/solinode/homecloud)
+- [Changelog](https://github.com/solinode/homecloud/blob/main/CHANGELOG.md)

@@ -19,8 +19,8 @@ through [SECURITY.md](SECURITY.md), not public issues.
   issue, then consider fixing it. [docs/aws-compat.md](docs/aws-compat.md) lists what each service does
   not support yet.
 
-Comment on an issue before starting larger work so nobody duplicates it. Ask on
-[Discord](https://discord.gg/pemra9uaC9) or in [Discussions](https://github.com/solinode/homecloud/discussions)
+Comment on an issue before starting larger work so nobody duplicates it. Ask in
+[Discussions](https://github.com/solinode/homecloud/discussions)
 if anything is unclear.
 
 ## Prerequisites

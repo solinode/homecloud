@@ -498,6 +498,7 @@ function SessionsTab({ role, onChanged }: { role: IamRole; onChanged: () => void
     ? [
         `export AWS_ENDPOINT_URL=${awsEndpoint()}`,
         `export AWS_REGION=${region}`,
+        `export AWS_DEFAULT_REGION=${region}`,
         `export AWS_ACCESS_KEY_ID=${creds.access_key_id}`,
         `export AWS_SECRET_ACCESS_KEY=${creds.secret_access_key}`,
         `export AWS_SESSION_TOKEN=${creds.session_token}`,

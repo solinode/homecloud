@@ -10,10 +10,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
   <a href="https://github.com/solinode/homecloud/pkgs/container/homecloud"><img src="https://img.shields.io/badge/docker-ghcr.io%2Fsolinode%2Fhomecloud-2496ED?logo=docker&logoColor=white" alt="Docker image: ghcr.io/solinode/homecloud"></a>
   <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/Terraform%20modules-17%2F17-7B42BC?logo=terraform&logoColor=white" alt="Terraform modules: 17 of 17 pass"></a>
-  <a href="https://discord.gg/pemra9uaC9"><img src="https://img.shields.io/badge/Discord-join%20chat-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
 **A self-hosted, AWS-compatible cloud in one binary: point your real Terraform, AWS CLI and SDK code at it, and it runs on real containers and VMs on your machine.**
+
+Run it as your own cloud for a [homelab](https://homecloud.drk1rd.com/homelab-cloud/), [research lab](https://homecloud.drk1rd.com/research-lab-cloud/) or [campus](https://homecloud.drk1rd.com/campus-private-cloud/), or build and test against it without an AWS account.
 
 <p align="center">
   <a href="https://homecloud.drk1rd.com"><b>Website</b></a> ·
@@ -22,8 +23,7 @@
   <a href="docs/aws-compat.md"><b>AWS compatibility</b></a> ·
   <a href="docs/compatibility.md"><b>Terraform modules</b></a> ·
   <a href="docs/integrations.md"><b>Testing &amp; CI</b></a> ·
-  <a href="docs/comparison.md"><b>vs. LocalStack, moto, MinIO…</b></a> ·
-  <a href="https://discord.gg/pemra9uaC9"><b>Discord</b></a>
+  <a href="docs/comparison.md"><b>vs. LocalStack, moto, MinIO…</b></a>
 </p>
 
 <p align="center"><b>Latest:</b> <a href="https://github.com/solinode/homecloud/releases/tag/v0.6.1">v0.6.1</a>: fast VMs on Apple Silicon Macs, verified CDK and Pulumi support, more AWS operations.</p>
@@ -240,7 +240,7 @@ See the [open issues](https://github.com/solinode/homecloud/issues) for everythi
 
 Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**: how to build, run the tests and pick up a [good first issue](https://github.com/solinode/homecloud/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Missing an AWS operation your code needs? Open a [compatibility gap](https://github.com/solinode/homecloud/issues/new?template=compatibility_gap.yml) issue. By contributing you agree to the [Contributor License Agreement](CLA.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Chat with us on **[Discord](https://discord.gg/pemra9uaC9)**.
+Questions and ideas are welcome in **[Discussions](https://github.com/solinode/homecloud/discussions)**.
 
 ## License
 

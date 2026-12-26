@@ -7,14 +7,29 @@ anything here is out of date.
 
 ## The short version
 
-- **You want AWS APIs with real compute behind them, a console, and IAM enforced, on your own machine or
-  server, for free:** HomeCloud.
+- **You want a cloud you keep running at home, in a lab or for a team, with AWS APIs, real compute, a
+  console and IAM enforced:** HomeCloud.
+- **You want broad AWS API coverage for test runs, maintained by AWS itself:** AWS Emulator.
 - **You need the widest possible AWS service coverage for local testing, or services HomeCloud lacks
   (Kinesis, EKS, Athena, REST API Gateway, ...):** LocalStack, Pro for most of those.
 - **You want fast, in-process mocks for unit tests in Python:** moto.
 - **You only need S3-compatible storage, plus Kubernetes for compute:** MinIO and k3s.
 - **You need a multi-node private cloud with real VMs, and have people to run it:** OpenStack.
 - **You need exactly AWS's behavior:** AWS itself (free tier, or a sandbox account).
+
+## AWS Emulator
+
+AWS published [its own emulator](https://github.com/aws/aws-emulator) in 2026. It is free and covers far more
+services than HomeCloud. It is made for test runs: according to its
+[user guide](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html) (read in December
+2026), it keeps state in memory and deletes it when it stops, has no graphical interface, and should not be
+used in production or to test security.
+
+**HomeCloud is better** as a server: state on disk with backups, users who sign in, IAM checked on every
+call, and a web console.
+
+**AWS Emulator is better** for testing against many AWS APIs, for close validation behavior, and when you want
+something maintained by AWS.
 
 ## At a glance
 
@@ -28,15 +43,18 @@ anything here is out of date.
 | Deployment | One Go binary plus Docker | One container | One container plus a licence | Python package or container | Two systems to install and wire | Many services, multi-node | None |
 | Multi-node | No (designed, not built) | No | No | No | k3s yes; MinIO distributed mode | Yes | Yes |
 | Regions / accounts | One region, one account | Many | Many | Many | n/a | n/a | All |
-| Cost and licence | Free, AGPL-3.0 | Free tier; check current terms | Paid subscription | Free, Apache-2.0 | Free (AGPL MinIO, Apache k3s); see MinIO note below | Free, Apache-2.0 | Free within limits, then billed |
-| Maturity | Young: first release September 2026 | Mature, large community | Mature, commercial support | Mature, widely used | Mature | Mature | n/a |
+| Cost and licence | Free, AGPL-3.0 | Apache-2.0 code, archived | Paid subscription | Free, Apache-2.0 | Free (AGPL MinIO, Apache k3s); see MinIO note below | Free, Apache-2.0 | Free within limits, then billed |
+| Maturity | Young: first release September 2026 | Archived in March 2026 | Mature, commercial support | Mature, widely used | Mature | Mature | n/a |
 
 "Yes" for a feature never means "the same as AWS"; every emulator, HomeCloud included, has gaps. HomeCloud's
 are listed per service in [aws-compat.md](aws-compat.md) and [architecture.md](architecture.md#limits-and-differences-from-aws).
 
 ## LocalStack (Community and Pro)
 
-LocalStack is the best-known AWS emulator and the closest comparison.
+LocalStack is the best-known AWS emulator. Its open-source repository
+([localstack/localstack](https://github.com/localstack/localstack)) was archived on 23 March 2026, and
+development moved to a single image with paid plans and a free Hobby plan for non-commercial use. Here,
+"Community" means the archived open-source edition and "Pro" the commercial product.
 
 **Where HomeCloud is better**
 
