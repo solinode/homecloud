@@ -9,6 +9,9 @@ go get github.com/solinode/homecloud/integrations/testcontainers-go
 
 ```go
 import (
+	"context"
+	"testing"
+
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/testcontainers/testcontainers-go"
 	homecloud "github.com/solinode/homecloud/integrations/testcontainers-go"
@@ -22,8 +25,10 @@ func TestUpload(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfg := hc.AWSConfig() // endpoint, root keys and region
-	s3c := s3.NewFromConfig(cfg, func(o *s3.Options) { o.UsePathStyle = true })
-	// ...
+	client := s3.NewFromConfig(cfg, func(o *s3.Options) { o.UsePathStyle = true })
+	if _, err := client.ListBuckets(ctx, &s3.ListBucketsInput{}); err != nil {
+		t.Fatal(err)
+	}
 }
 ```
 
