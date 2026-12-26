@@ -482,6 +482,7 @@ func (s *Service) provision(lb LoadBalancer) {
 		fail(err)
 		return
 	}
+	s.waitServing(ctx, cid)
 	published := s.env.Docker.PublishedPorts(cid)
 	if err := update(func(x *LoadBalancer) { x.State, x.StateReason, x.PublicPorts = "active", "", published }); err != nil {
 		_ = s.env.Docker.Remove(cid) // deleted while starting
@@ -491,6 +492,26 @@ func (s *Service) provision(lb LoadBalancer) {
 	// changes made while provisioning were skipped by push.
 	if err := s.push(ctx, lb.Name); err != nil {
 		log.Printf("elb: %s: %v", lb.Name, err)
+	}
+}
+
+// waitServing waits until nginx has read its configuration, which is when it
+// writes its pid file. Files replaced before that can be read half written:
+// nginx then exits, and the load balancer looks failed until Docker restarts
+// it. It gives up after a while, or when the container is removed; a container
+// that keeps failing is reported by lbView.
+func (s *Service) waitServing(ctx context.Context, cid string) {
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	for ctx.Err() == nil {
+		res, err := s.env.Docker.Exec(ctx, cid, []string{"test", "-s", "/var/run/nginx.pid"}, nil)
+		if err == nil && res.ExitCode == 0 {
+			return
+		}
+		if err != nil && s.env.Docker.State(cid) == "missing" {
+			return
+		}
+		time.Sleep(50 * time.Millisecond)
 	}
 }
 
