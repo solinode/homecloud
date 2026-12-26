@@ -82,7 +82,7 @@ sources and Alpine packages.
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue, pull request or Discord message** for a security problem.
+Please **do not open a public issue, pull request or discussion** for a security problem.
 
 Report it privately through GitHub's security advisories:
 **[Report a vulnerability](https://github.com/solinode/homecloud/security/advisories/new)**
