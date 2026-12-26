@@ -32,6 +32,13 @@ func New() (*Docker, error) {
 	if err != nil {
 		return nil, fmt.Errorf("connect to docker: %w", err)
 	}
+	// The client looks up the server's API version on first use and stores it
+	// without a lock, so do it now, before goroutines share the client. A ping
+	// with the version check on does that; if it fails, the next one reports it.
+	skip := c.SkipServerVersionCheck
+	c.SkipServerVersionCheck = false
+	_ = c.Ping()
+	c.SkipServerVersionCheck = skip
 	if err := c.Ping(); err != nil {
 		return nil, fmt.Errorf("docker is not reachable (is it running?): %w", err)
 	}
