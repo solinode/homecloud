@@ -1,7 +1,7 @@
 # HomeCloud
 
 <p align="center">
-  <a href="https://homecloud.pages.dev"><img src="docs/images/landing.png" alt="HomeCloud: your own AWS, on your hardware" width="100%"></a>
+  <a href="https://homecloud.drk1rd.com"><img src="docs/images/landing.png" alt="HomeCloud: your own AWS, on your hardware" width="100%"></a>
 </p>
 
 <p align="center">
@@ -17,8 +17,8 @@
 **A self-hosted, AWS-compatible cloud in one binary: point your real Terraform, AWS CLI and SDK code at it, and it runs on real containers and VMs on your machine.**
 
 <p align="center">
-  <a href="https://homecloud.pages.dev"><b>Website</b></a> ·
-  <a href="https://homecloud.pages.dev/demo/"><b>Live demo console</b></a> ·
+  <a href="https://homecloud.drk1rd.com"><b>Website</b></a> ·
+  <a href="https://homecloud.drk1rd.com/demo/"><b>Live demo console</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="docs/aws-compat.md"><b>AWS compatibility</b></a> ·
   <a href="docs/compatibility.md"><b>Terraform modules</b></a> ·
@@ -56,14 +56,14 @@ Built for **developers who want a real AWS-compatible target for local developme
 You need **Docker** (Docker Engine on Linux, Docker Desktop or OrbStack on macOS and Windows).
 
 ```bash
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh   # Linux / macOS
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh   # Linux / macOS
 homecloud serve
 ```
 
 <details><summary>Windows (PowerShell)</summary>
 
 ```powershell
-irm https://homecloud.pages.dev/scripts/install.ps1 | iex
+irm https://homecloud.drk1rd.com/scripts/install.ps1 | iex
 homecloud serve
 ```
 </details>
@@ -98,7 +98,7 @@ Other ways to install: build from source with Go 1.26+ and Node.js 22+ (`make`, 
 HomeCloud's own end-to-end job runs it on a stock GitHub Actions runner. The same pattern works for your tests:
 
 ```bash
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh
 nohup homecloud serve > homecloud.log 2>&1 &
 for i in $(seq 1 60); do curl -fsS localhost:8080/api/v1/health && break; sleep 2; done
 eval "$(homecloud aws-env)"
@@ -167,7 +167,7 @@ Overall limits: HomeCloud runs on **one Docker host** and serves **one region** 
 
 ## The console
 
-Built into the binary: run `homecloud serve` and open http://127.0.0.1:8080, or **[try the demo](https://homecloud.pages.dev/demo/)** in your browser (sample data, runs entirely client-side, nothing to install).
+Built into the binary: run `homecloud serve` and open http://127.0.0.1:8080, or **[try the demo](https://homecloud.drk1rd.com/demo/)** in your browser (sample data, runs entirely client-side, nothing to install).
 
 <table>
   <tr>

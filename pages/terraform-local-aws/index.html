@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run Terraform against a local AWS · HomeCloud</title>
 <meta name="description" content="Point the stock hashicorp/aws provider at HomeCloud: the endpoints block, s3_use_path_style, a full example stack, and 17/17 terraform-aws-modules passing.">
-<link rel="canonical" href="https://homecloud.pages.dev/terraform-local-aws/">
+<link rel="canonical" href="https://homecloud.drk1rd.com/terraform-local-aws/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HomeCloud">
-<meta property="og:url" content="https://homecloud.pages.dev/terraform-local-aws/">
+<meta property="og:url" content="https://homecloud.drk1rd.com/terraform-local-aws/">
 <meta property="og:title" content="Run Terraform against a local AWS">
 <meta property="og:description" content="Point the stock hashicorp/aws provider at HomeCloud: the endpoints block, s3_use_path_style, a full example stack, and 17/17 terraform-aws-modules passing.">
-<meta property="og:image" content="https://homecloud.pages.dev/images/og.png">
+<meta property="og:image" content="https://homecloud.drk1rd.com/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="HomeCloud: your own AWS, on your own machine. Shown next to the HomeCloud web console.">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Run Terraform against a local AWS">
 <meta name="twitter:description" content="Point the stock hashicorp/aws provider at HomeCloud: the endpoints block, s3_use_path_style, a full example stack, and 17/17 terraform-aws-modules passing.">
-<meta name="twitter:image" content="https://homecloud.pages.dev/images/og.png">
+<meta name="twitter:image" content="https://homecloud.drk1rd.com/images/og.png">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
   gtag('js', new Date());
   gtag('config', 'G-SW07QRM18M');
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","@id":"https://homecloud.pages.dev/terraform-local-aws/#article","headline":"Run Terraform against a local AWS","name":"Run Terraform against a local AWS","description":"Point the stock hashicorp/aws provider at HomeCloud: the endpoints block, s3_use_path_style, a full example stack, and 17/17 terraform-aws-modules passing.","url":"https://homecloud.pages.dev/terraform-local-aws/","mainEntityOfPage":"https://homecloud.pages.dev/terraform-local-aws/","image":"https://homecloud.pages.dev/images/og.png","inLanguage":"en","dateModified":"2026-10-11","author":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.pages.dev/"},"publisher":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.pages.dev/","logo":{"@type":"ImageObject","url":"https://homecloud.pages.dev/images/apple-touch-icon.png"}},"about":{"@type":"SoftwareApplication","name":"HomeCloud","applicationCategory":"DeveloperApplication","softwareVersion":"0.4.0","url":"https://homecloud.pages.dev/"},"totalTime":"PT8M","tool":[{"@type":"HowToTool","name":"Docker"},{"@type":"HowToTool","name":"HomeCloud 0.4.0"}],"step":[{"@type":"HowToStep","position":1,"name":"1. Start HomeCloud and export credentials","text":"Install HomeCloud with the install script, run homecloud serve, then eval \"$(homecloud aws-env)\" to export AWS_ENDPOINT_URL, the access keys and the region.","url":"https://homecloud.pages.dev/terraform-local-aws/#start"},{"@type":"HowToStep","position":2,"name":"2. Configure the provider","text":"Configure the hashicorp/aws provider with region us-east-1 and s3_use_path_style = true, and either rely on AWS_ENDPOINT_URL or list each service in an endpoints block.","url":"https://homecloud.pages.dev/terraform-local-aws/#provider"},{"@type":"HowToStep","position":3,"name":"3. Apply a complete stack","text":"Run terraform init and terraform apply in examples/terraform/shop, check the load balancer, API and queue, then run terraform plan (no changes) and terraform destroy.","url":"https://homecloud.pages.dev/terraform-local-aws/#shop"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HomeCloud","item":"https://homecloud.pages.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://homecloud.pages.dev/#guides"},{"@type":"ListItem","position":3,"name":"Run Terraform against a local AWS","item":"https://homecloud.pages.dev/terraform-local-aws/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","@id":"https://homecloud.drk1rd.com/terraform-local-aws/#article","headline":"Run Terraform against a local AWS","name":"Run Terraform against a local AWS","description":"Point the stock hashicorp/aws provider at HomeCloud: the endpoints block, s3_use_path_style, a full example stack, and 17/17 terraform-aws-modules passing.","url":"https://homecloud.drk1rd.com/terraform-local-aws/","mainEntityOfPage":"https://homecloud.drk1rd.com/terraform-local-aws/","image":"https://homecloud.drk1rd.com/images/og.png","inLanguage":"en","dateModified":"2026-10-11","author":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.drk1rd.com/"},"publisher":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.drk1rd.com/","logo":{"@type":"ImageObject","url":"https://homecloud.drk1rd.com/images/apple-touch-icon.png"}},"about":{"@type":"SoftwareApplication","name":"HomeCloud","applicationCategory":"DeveloperApplication","softwareVersion":"0.4.0","url":"https://homecloud.drk1rd.com/"},"totalTime":"PT8M","tool":[{"@type":"HowToTool","name":"Docker"},{"@type":"HowToTool","name":"HomeCloud 0.4.0"}],"step":[{"@type":"HowToStep","position":1,"name":"1. Start HomeCloud and export credentials","text":"Install HomeCloud with the install script, run homecloud serve, then eval \"$(homecloud aws-env)\" to export AWS_ENDPOINT_URL, the access keys and the region.","url":"https://homecloud.drk1rd.com/terraform-local-aws/#start"},{"@type":"HowToStep","position":2,"name":"2. Configure the provider","text":"Configure the hashicorp/aws provider with region us-east-1 and s3_use_path_style = true, and either rely on AWS_ENDPOINT_URL or list each service in an endpoints block.","url":"https://homecloud.drk1rd.com/terraform-local-aws/#provider"},{"@type":"HowToStep","position":3,"name":"3. Apply a complete stack","text":"Run terraform init and terraform apply in examples/terraform/shop, check the load balancer, API and queue, then run terraform plan (no changes) and terraform destroy.","url":"https://homecloud.drk1rd.com/terraform-local-aws/#shop"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HomeCloud","item":"https://homecloud.drk1rd.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://homecloud.drk1rd.com/#guides"},{"@type":"ListItem","position":3,"name":"Run Terraform against a local AWS","item":"https://homecloud.drk1rd.com/terraform-local-aws/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,7 +107,7 @@
 <p>You need Docker (Engine on Linux, Docker Desktop or OrbStack on macOS and Windows) and Terraform 1.5+ or OpenTofu.</p>
 <div class="code">
   <div class="code-bar"><span class="file">shell</span></div>
-<pre><code><span class="f">curl</span> -fsSL https://homecloud.pages.dev/scripts/install.sh | sh
+<pre><code><span class="f">curl</span> -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh
 <span class="f">homecloud</span> serve                    <span class="c"># first start prints the root console password once</span>
 
 <span class="c"># in another terminal</span>
@@ -235,10 +235,10 @@
   <h2 id="try-h">Try it</h2>
   <p>Install HomeCloud, start it, then run the shop example or your own configuration.</p>
   <div class="cmd">
-    <pre><span class="prompt" aria-hidden="true">$</span><code id="cmd-try" data-script="sh">curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh</code></pre>
+    <pre><span class="prompt" aria-hidden="true">$</span><code id="cmd-try" data-script="sh">curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh</code></pre>
     <button class="copy" type="button" data-copy="cmd-try" aria-label="Copy install command"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.6V3.3a1.8 1.8 0 0 0-1.8-1.8H4.3a1.8 1.8 0 0 0-1.8 1.8v4.4a1.8 1.8 0 0 0 1.8 1.8h.3"/></svg><svg class="i-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></button>
   </div>
-  <p class="try-note">Then <code>homecloud serve</code> and open <code>127.0.0.1:8080</code>. Needs Docker. Windows: <code>irm https://homecloud.pages.dev/scripts/install.ps1 | iex</code></p>
+  <p class="try-note">Then <code>homecloud serve</code> and open <code>127.0.0.1:8080</code>. Needs Docker. Windows: <code>irm https://homecloud.drk1rd.com/scripts/install.ps1 | iex</code></p>
   <div class="try-actions">
     <a class="btn btn-primary btn-sm" href="/demo/">Open the live demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/solinode/homecloud/blob/main/examples/terraform/shop/README.md">The shop example</a>

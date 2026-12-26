@@ -80,7 +80,7 @@ home (`~/.homecloud`) and the service (below) runs as that user.
 ## 3. Install HomeCloud
 
 ```bash
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh
 homecloud version
 ```
 
@@ -95,7 +95,7 @@ variables change its behavior:
 
 ```bash
 # pin a release, or install somewhere else
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | HOMECLOUD_VERSION=v0.3.0 INSTALL_DIR="$HOME/.local/bin" sh
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | HOMECLOUD_VERSION=v0.3.0 INSTALL_DIR="$HOME/.local/bin" sh
 ```
 
 Then check the machine:
