@@ -431,7 +431,7 @@ aws s3 ls
 ```
 
 `homecloud aws-env` prints `AWS_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and
-`AWS_REGION` (and `AWS_CA_BUNDLE` when the credentials name a CA file). `homecloud configure` keeps
+`AWS_REGION`, `AWS_DEFAULT_REGION` (and `AWS_CA_BUNDLE` when the credentials name a CA file). `homecloud configure` keeps
 the region and `ca_file` already in the credentials file unless you pass `--region` or `--ca-file`. The environment variables
 `HOMECLOUD_ENDPOINT`, `HOMECLOUD_ACCESS_KEY_ID` and `HOMECLOUD_SECRET_ACCESS_KEY` override the
 credentials file.

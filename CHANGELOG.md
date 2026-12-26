@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **`homecloud aws-env` also sets `AWS_DEFAULT_REGION`.** boto3 does not read `AWS_REGION`, so scripts without a region of their own failed with `NoRegionError`.
+
 ## 0.6.1 (2026-12-26)
 
 Two fixes for rare timing bugs in 0.6.0.

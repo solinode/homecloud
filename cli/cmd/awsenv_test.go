@@ -35,6 +35,12 @@ func TestAWSEnvUsesLocalhost(t *testing.T) {
 	if !strings.Contains(string(out), `export AWS_ENDPOINT_URL="http://localhost:18080"`) || !strings.Contains(string(out), `export AWS_ACCESS_KEY_ID="AK"`) {
 		t.Fatalf("aws-env printed:\n%s", out)
 	}
+	// boto3 reads AWS_DEFAULT_REGION, the other SDKs AWS_REGION.
+	for _, name := range []string{"AWS_REGION", "AWS_DEFAULT_REGION"} {
+		if !strings.Contains(string(out), "export "+name+`="us-east-1"`) {
+			t.Errorf("aws-env does not set %s:\n%s", name, out)
+		}
+	}
 	// The CLI itself keeps talking to the recorded address.
 	if p, _ := client.Load(); p.Endpoint != "http://127.0.0.1:18080" {
 		t.Fatalf("credentials endpoint changed: %s", p.Endpoint)
