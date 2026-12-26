@@ -4,7 +4,8 @@ Thanks for helping. Bug reports, AWS compatibility gaps, docs fixes and code are
 gets you from a fresh clone to a tested pull request.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Pull requests need a signed
-[Contributor License Agreement](CLA.md); the CLA bot asks you on your first PR. Security problems go
+[Contributor License Agreement](CLA.md): on your first one, comment
+`I have read the CLA Document and I hereby sign the CLA` and the CLA check passes. Security problems go
 through [SECURITY.md](SECURITY.md), not public issues.
 
 ## Find something to work on
