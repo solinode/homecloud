@@ -1,0 +1,10 @@
+[
+ ["What is HomeCloud?", "An open-source server that speaks the AWS APIs and runs on your own machine. It offers about 30 services, such as storage, databases, functions, queues, instances and IAM, as real containers and VMs, with a web console."],
+ ["Is it an emulator or a private cloud?", "It is a private cloud that you can also test against. State stays on disk, people sign in with their own users, and it is built to be left running. The same API makes it useful for Terraform, CI and learning."],
+ ["What do I need to run it?", "A Linux, macOS or Windows machine with Docker. 2 vCPUs and 4 GB of memory are enough to try it, and 4 or more vCPUs with 8 to 16 GB are comfortable. It runs on amd64 and arm64."],
+ ["Do I need an AWS account?", "No. HomeCloud creates its own users and access keys, and nothing is sent to AWS."],
+ ["What does it cost?", "Nothing. It is licensed under AGPL-3.0, every feature is in the open code, and there is no paid tier."],
+ ["Can several people share one server?", "Yes. Give each person an IAM user and limit what they can reach with policies. There are no quotas per user and no SSO yet, and administrators effectively control the host, so share it with people you trust."],
+ ["Can I use it for production?", "Use it for labs, internal tools and side projects that can tolerate downtime. It runs on one machine without failover, and the first release was in September 2026. Keep backups."],
+ ["How is it different from LocalStack or AWS Emulator?", "Those are made for test runs. HomeCloud covers fewer services, but it keeps your data, checks IAM on every call and has a built-in console. See <a href=\"/aws-emulators-compared/\">the comparison</a>."]
+]

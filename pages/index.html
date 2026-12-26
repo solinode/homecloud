@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HomeCloud: an AWS-compatible cloud you run yourself</title>
-<meta name="description" content="HomeCloud is an open-source, self-hosted cloud that speaks the AWS APIs. Point Terraform, the AWS CLI and the SDKs at it; Lambda, RDS, EC2 and about 30 other services run as real containers and VMs on your own machine.">
+<title>HomeCloud: self-hosted, AWS-compatible private cloud</title>
+<meta name="description" content="Open-source, self-hosted AWS-compatible cloud for homelabs, research labs, campuses and local testing. Storage, databases, functions and VMs on your machine.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://homecloud.drk1rd.com/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="website">
@@ -36,6 +37,9 @@
   gtag('config', 'G-SW07QRM18M');
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HomeCloud","description":"An open-source, self-hosted cloud that speaks the AWS APIs. Point Terraform, the AWS CLI and the SDKs at it; Lambda, RDS, EC2 and about 30 other services run as real containers and VMs on your own machine.","url":"https://homecloud.drk1rd.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"0.6.1","license":"https://www.gnu.org/licenses/agpl-3.0.html","downloadUrl":"https://github.com/solinode/homecloud/releases/latest","codeRepository":"https://github.com/solinode/homecloud","image":"https://homecloud.drk1rd.com/images/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Solinode","url":"https://github.com/solinode"}}</script>
+<!-- faq-ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is HomeCloud?","acceptedAnswer":{"@type":"Answer","text":"An open-source server that speaks the AWS APIs and runs on your own machine. It offers about 30 services, such as storage, databases, functions, queues, instances and IAM, as real containers and VMs, with a web console."}},{"@type":"Question","name":"Is it an emulator or a private cloud?","acceptedAnswer":{"@type":"Answer","text":"It is a private cloud that you can also test against. State stays on disk, people sign in with their own users, and it is built to be left running. The same API makes it useful for Terraform, CI and learning."}},{"@type":"Question","name":"What do I need to run it?","acceptedAnswer":{"@type":"Answer","text":"A Linux, macOS or Windows machine with Docker. 2 vCPUs and 4 GB of memory are enough to try it, and 4 or more vCPUs with 8 to 16 GB are comfortable. It runs on amd64 and arm64."}},{"@type":"Question","name":"Do I need an AWS account?","acceptedAnswer":{"@type":"Answer","text":"No. HomeCloud creates its own users and access keys, and nothing is sent to AWS."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. It is licensed under AGPL-3.0, every feature is in the open code, and there is no paid tier."}},{"@type":"Question","name":"Can several people share one server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Give each person an IAM user and limit what they can reach with policies. There are no quotas per user and no SSO yet, and administrators effectively control the host, so share it with people you trust."}},{"@type":"Question","name":"Can I use it for production?","acceptedAnswer":{"@type":"Answer","text":"Use it for labs, internal tools and side projects that can tolerate downtime. It runs on one machine without failover, and the first release was in September 2026. Keep backups."}},{"@type":"Question","name":"How is it different from LocalStack or AWS Emulator?","acceptedAnswer":{"@type":"Answer","text":"Those are made for test runs. HomeCloud covers fewer services, but it keeps your data, checks IAM on every call and has a built-in console. See the comparison."}}]}</script>
+<!-- /faq-ld -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,8 +55,8 @@
       <a href="#services">Services</a>
       <a href="#ci">Tests &amp; CI</a>
       <a href="#self-hosting">Self-hosting</a>
-      <a href="#guides">Guides</a>
-      <a href="https://github.com/solinode/homecloud/tree/main/docs">Docs</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs/">Docs</a>
       <a class="nav-demo" href="/demo/">Demo</a>
     </nav>
     <div class="header-actions">
@@ -90,11 +94,11 @@
     </a>
 
     <h1>Your own AWS,<br> on your own machine.</h1>
-    <p class="lead">HomeCloud speaks the AWS APIs. Point Terraform, the AWS CLI or boto3 at it, and Lambda, RDS and EC2 come up as <em>real containers and VMs</em> on your own hardware. One binary, about 30 services, open source.</p>
+    <p class="lead">HomeCloud speaks the AWS APIs. Storage, databases, functions and servers come up as <em>real containers and VMs</em> on your own hardware. Run it as a private cloud for your homelab, lab or campus, or build and test against it with Terraform, the AWS CLI and boto3.</p>
 
     <div class="hero-ctas">
       <a class="btn btn-primary" href="/demo/" title="Runs in your browser with sample data. Nothing to install.">Try the live demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/solinode/homecloud/tree/main/docs">Read the docs</a>
+      <a class="btn btn-ghost" href="/docs/">Read the docs</a>
     </div>
 
     <div class="install" id="install">
@@ -176,6 +180,40 @@
       <div><dt>1<span> binary</span></dt><dd>API, console and CLI. Docker runs everything else</dd></div>
       <div><dt>AGPL<span>-3.0</span></dt><dd>Every feature is in the open code. There is no paid tier</dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="section ways-sec" id="uses" aria-labelledby="uses-h">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Two ways to use it</p>
+      <h2 id="uses-h">Run it as your cloud. Or build against it.</h2>
+      <p>It is the same program either way: a server you own, with the APIs your tools already know.</p>
+    </header>
+    <div class="ways reveal">
+      <article class="way">
+        <h3>Run your own cloud</h3>
+        <p>One machine gives a home, a lab or a department storage, databases, functions and servers, with a login for each person.</p>
+        <ul>
+          <li><a href="/homelab-cloud/"><b>Homelab</b><span>One spare machine in place of a dozen separate setups</span></a></li>
+          <li><a href="/research-lab-cloud/"><b>Research lab</b><span>Shared datasets and databases, with access per project</span></a></li>
+          <li><a href="/campus-private-cloud/"><b>College or campus</b><span>Student projects and AWS labs without cloud bills</span></a></li>
+          <li><a href="/self-hosted-aws/"><b>Your own server</b><span>What maps to what, and what is missing</span></a></li>
+        </ul>
+        <a class="btn btn-ghost btn-sm" href="/docs/install-server/">Install it on a server</a>
+      </article>
+      <article class="way">
+        <h3>Build and test against it</h3>
+        <p>Your code and your Terraform run against a local endpoint. No AWS account, no bill, and real errors when a permission is missing.</p>
+        <ul>
+          <li><a href="/terraform-local-aws/"><b>Terraform and OpenTofu</b><span>Apply, re-plan and destroy on your laptop</span></a></li>
+          <li><a href="/aws-integration-tests-ci/"><b>Tests in CI</b><span>A cloud that starts with the job and goes away with it</span></a></li>
+          <li><a href="/test-iam-policies-locally/"><b>IAM policies</b><span>See the AccessDenied before you deploy</span></a></li>
+          <li><a href="/aws-cdk-pulumi-locally/"><b>CDK and Pulumi</b><span>Deploy a stack, look at it, throw it away</span></a></li>
+        </ul>
+        <a class="btn btn-ghost btn-sm" href="/docs/integrations/">Set up tests and CI</a>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -378,7 +416,7 @@
         <ul class="ticks ticks-no">
           <li>One Docker host, one region (<code>us-east-1</code>), one account</li>
           <li>Network ACLs and NAT gateways are recorded, not enforced</li>
-          <li>Not every operation of every service: check the <a href="https://github.com/solinode/homecloud/blob/main/docs/aws-compat.md">compatibility reference</a></li>
+          <li>Not every operation of every service: check the <a href="/docs/aws-compat/">compatibility reference</a></li>
         </ul>
       </article>
     </div>
@@ -423,14 +461,14 @@
             <div class="code-bar"><span class="file">.github/workflows/test.yml</span></div>
 <pre><code><span class="k">steps</span>:
   - <span class="k">uses</span>: actions/checkout@v4
-  - <span class="k">uses</span>: <span class="f">solinode/homecloud/integrations/github-action@main</span>
+  - <span class="k">uses</span>: <span class="f">solinode/setup-homecloud@v1</span>
     <span class="k">with</span>:
       <span class="k">services-wait</span>: s3    <span class="c"># wait for MinIO too</span>
   - <span class="k">run</span>: |
       aws s3 mb s3://artifacts
       pytest               <span class="c"># boto3 reads AWS_ENDPOINT_URL</span></code></pre>
           </div>
-          <p>Downloads a checksum-verified release, starts the server, and exports the endpoint and credentials. A post step prints the server log and removes every container it started.</p>
+          <p>Downloads a release, checks its signature, starts the server, and exports the endpoint and credentials. A post step prints the server log and removes every container it started.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-py" aria-labelledby="t-py" hidden>
           <div class="code">
@@ -475,7 +513,7 @@ s3c := s3.<span class="f">NewFromConfig</span>(hc.<span class="f">AWSConfig</spa
         </div>
       </div>
     </div>
-    <p class="more reveal"><a href="https://github.com/solinode/homecloud/blob/main/docs/integrations.md">Testing and CI guide <span aria-hidden="true">&rarr;</span></a><a href="https://github.com/solinode/homecloud/blob/main/docs/compatibility.md">Terraform modules results <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="more reveal"><a href="/docs/integrations/">Testing and CI guide <span aria-hidden="true">&rarr;</span></a><a href="/docs/compatibility/">Terraform modules results <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -522,11 +560,12 @@ s3c := s3.<span class="f">NewFromConfig</span>(hc.<span class="f">AWSConfig</spa
       <p class="eyebrow">Honest comparison</p>
       <h2 id="compare-h">When to use something else.</h2>
       <p>HomeCloud is one of several ways to run AWS without AWS, and it is not always the right one.</p>
-      <p class="more"><a href="https://github.com/solinode/homecloud/blob/main/docs/comparison.md">The full comparison <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="more"><a href="/docs/comparison/">The full comparison <span aria-hidden="true">&rarr;</span></a></p>
     </header>
     <dl class="compare reveal">
       <div class="us"><dt>HomeCloud</dt><dd>You want AWS APIs with real compute behind them, a console and IAM enforced, on your own machine or server, for free.</dd></div>
-      <div><dt>LocalStack</dt><dd>You need much wider service coverage (Kinesis, EKS, Athena, REST API Gateway&hellip;), several regions or accounts, or a lighter container for CI. Pro covers most of those.</dd></div>
+      <div><dt>AWS Emulator</dt><dd>You want broad API coverage for test runs, from AWS itself, and don't need IAM checks, a console or saved state. <a href="/homecloud-vs-aws-emulator/">Compare</a></dd></div>
+      <div><dt>LocalStack</dt><dd>You need wide coverage with commercial support, or several regions and accounts. Its open-source edition was archived in 2026. <a href="/homecloud-vs-localstack/">Compare</a></dd></div>
       <div><dt>moto</dt><dd>You want fast, in-process mocks for Python unit tests that reset between tests.</dd></div>
       <div><dt>MinIO + k3s</dt><dd>You only need S3-compatible storage, plus Kubernetes for compute.</dd></div>
       <div><dt>OpenStack</dt><dd>You need a multi-node private cloud with real VMs, and have people to run it.</dd></div>
@@ -540,17 +579,17 @@ s3c := s3.<span class="f">NewFromConfig</span>(hc.<span class="f">AWSConfig</spa
     <header class="section-head reveal">
       <p class="eyebrow">Self-hosting</p>
       <h2 id="self-h">Built to be left running.</h2>
-      <p>For a team, a classroom or a homelab, not only for a test run.</p>
+      <p>For a homelab, a research group, a classroom or a team, not only for a test run.</p>
     </header>
     <div class="notes">
       <article class="note reveal"><code class="chip">linux &middot; macos &middot; windows</code><h3>One binary, one host</h3><p>A Go binary for amd64 and arm64. Every service it offers runs as a container on the same Docker Engine.</p></article>
       <article class="note reveal"><code class="chip">homecloud service install</code><h3>On a VPS or home server</h3><p>2 vCPUs and 4 GB to try it; 4+ vCPUs and 8&ndash;16 GB to be comfortable. Sets up systemd or launchd.</p></article>
       <article class="note reveal"><code class="chip">127.0.0.1 &rarr; LAN, Tailscale</code><h3>Reach it from elsewhere</h3><p>It binds to <code>127.0.0.1</code> by default. Bind it to a LAN or Tailscale address, with built-in TLS or behind a reverse proxy.</p></article>
       <article class="note reveal"><code class="chip">homecloud backup</code><h3>Backups</h3><p>Archives the state and every HomeCloud volume: databases, S3 objects, images, EBS volumes. <code>restore</code> works on the same or a new server.</p></article>
-      <article class="note reveal"><code class="chip">homecloud upgrade</code><h3>Upgrades</h3><p>Checks the release's SHA-256 before replacing the binary; data migrates on the next start. <code>homecloud doctor</code> checks the host.</p></article>
+      <article class="note reveal"><code class="chip">homecloud upgrade</code><h3>Upgrades</h3><p>Checks the release's signature and takes a backup before replacing the binary; data migrates on the next start. <code>homecloud doctor</code> checks the host.</p></article>
       <article class="note reveal"><code class="chip">/var/run/docker.sock</code><h3>Security</h3><p>It needs the Docker socket, which is root on the host, so HomeCloud admins are host admins. Audits are <a href="https://github.com/solinode/homecloud/blob/main/docs/security-audit-2026-10.md">published</a>.</p></article>
     </div>
-    <p class="more reveal"><a href="https://github.com/solinode/homecloud/blob/main/docs/install-server.md">Install on a server: Docker, TLS, firewall, DNS, backups and upgrades <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="more reveal"><a href="/docs/install-server/">Install on a server: Docker, TLS, firewall, DNS, backups and upgrades <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -583,16 +622,57 @@ s3c := s3.<span class="f">NewFromConfig</span>(hc.<span class="f">AWSConfig</spa
   <div class="wrap">
     <header class="section-head reveal">
       <p class="eyebrow">Guides</p>
-      <h2 id="guides-h">Guides for common setups.</h2>
+      <h2 id="guides-h">Step by step.</h2>
     </header>
+<!-- guides -->
+    <h3 class="guide-group">Run your own cloud</h3>
     <ul class="guide-grid reveal">
-      <li><a href="/terraform-local-aws/"><b>Run Terraform against a local AWS</b><span>The provider block, path-style S3, a full example stack and the modules that pass.</span></a></li>
-      <li><a href="/localstack-alternative/"><b>A LocalStack alternative with real compute</b><span>What changes when the engines behind the API are real, and when to stay with LocalStack.</span></a></li>
-      <li><a href="/test-aws-lambda-locally/"><b>Test AWS Lambda locally</b><span>AWS's runtime images, invoked with the AWS CLI or boto3, with SQS triggers and logs.</span></a></li>
-      <li><a href="/self-hosted-s3-iam-lambda/"><b>Self-host S3, IAM and Lambda</b><span>A home server or VPS with AWS APIs: install, expose it safely, back it up.</span></a></li>
-      <li><a href="/teach-aws-without-aws-account/"><b>Teach AWS without an AWS account</b><span>College labs with an IAM user per student, the real CLI and no bills.</span></a></li>
-      <li><a href="/homecloud-vs-localstack/"><b>HomeCloud vs LocalStack</b><span>Side by side with Community and Pro, including where LocalStack is the better pick.</span></a></li>
+  <li><a href="/homelab-cloud/"><b>Run your own cloud at home</b><span>One spare machine becomes storage, databases, functions, VMs and a console.</span></a></li>
+  <li><a href="/self-hosted-aws/"><b>Self-hosted AWS on your own server</b><span>What maps to what, what is missing, and how it compares with Proxmox and OpenStack.</span></a></li>
+  <li><a href="/research-lab-cloud/"><b>A private cloud for a research lab</b><span>Shared datasets, databases and compute, with access per project and data in house.</span></a></li>
+  <li><a href="/campus-private-cloud/"><b>A private cloud for a college or campus</b><span>Student projects, department tools and AWS labs on hardware the college owns.</span></a></li>
+  <li><a href="/teach-aws-without-aws-account/"><b>Teach AWS without an AWS account</b><span>College labs with an IAM user per student, the real CLI and no bills.</span></a></li>
+  <li><a href="/self-hosted-s3-iam-lambda/"><b>Self-host S3, IAM and Lambda on your homelab</b><span>A home server or VPS with AWS APIs: install, expose it safely, back it up.</span></a></li>
     </ul>
+    <h3 class="guide-group">Build and test without AWS</h3>
+    <ul class="guide-grid reveal">
+  <li><a href="/terraform-local-aws/"><b>Run Terraform against a local AWS</b><span>The provider block, path-style S3, a full example stack and the modules that pass.</span></a></li>
+  <li><a href="/test-iam-policies-locally/"><b>Test IAM policies locally</b><span>Allowed calls work, the rest return AccessDenied, and CloudTrail shows why.</span></a></li>
+  <li><a href="/aws-integration-tests-ci/"><b>AWS integration tests in CI, without an AWS account</b><span>A GitHub Action, Testcontainers or the plain binary. No cloud credentials needed.</span></a></li>
+  <li><a href="/test-aws-lambda-locally/"><b>Test AWS Lambda locally with real containers</b><span>AWS's runtime images, invoked with the AWS CLI or boto3, with SQS triggers and logs.</span></a></li>
+  <li><a href="/aws-cdk-pulumi-locally/"><b>Run AWS CDK and Pulumi locally</b><span>cdk bootstrap, deploy and destroy, or pulumi up, on your own machine.</span></a></li>
+  <li><a href="/local-dynamodb/"><b>Run DynamoDB locally</b><span>Indexes, transactions, PartiQL, TTL, and streams that trigger functions.</span></a></li>
+    </ul>
+    <h3 class="guide-group">Compare</h3>
+    <ul class="guide-grid reveal">
+  <li><a href="/homecloud-vs-aws-emulator/"><b>HomeCloud vs AWS Emulator</b><span>Amazon's own emulator is for test runs. HomeCloud is a cloud you keep running.</span></a></li>
+  <li><a href="/aws-emulators-compared/"><b>AWS emulators and local clouds compared</b><span>AWS Emulator, LocalStack, Floci, MiniStack, moto and HomeCloud, by what you need.</span></a></li>
+  <li><a href="/homecloud-vs-localstack/"><b>HomeCloud vs LocalStack</b><span>Side by side, including where LocalStack is the better pick.</span></a></li>
+    </ul>
+<!-- /guides -->
+    <p class="more reveal"><a href="/guides/">All guides <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
+
+<section class="section faq-sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap two-col">
+    <header class="section-head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h">Before you install it.</h2>
+      <p>Something else? Ask on <a href="https://discord.gg/pemra9uaC9">Discord</a> or <a href="https://github.com/solinode/homecloud/issues">GitHub</a>.</p>
+    </header>
+    <div class="faq reveal">
+<!-- faq -->
+      <details><summary>What is HomeCloud?</summary><p>An open-source server that speaks the AWS APIs and runs on your own machine. It offers about 30 services, such as storage, databases, functions, queues, instances and IAM, as real containers and VMs, with a web console.</p></details>
+      <details><summary>Is it an emulator or a private cloud?</summary><p>It is a private cloud that you can also test against. State stays on disk, people sign in with their own users, and it is built to be left running. The same API makes it useful for Terraform, CI and learning.</p></details>
+      <details><summary>What do I need to run it?</summary><p>A Linux, macOS or Windows machine with Docker. 2 vCPUs and 4 GB of memory are enough to try it, and 4 or more vCPUs with 8 to 16 GB are comfortable. It runs on amd64 and arm64.</p></details>
+      <details><summary>Do I need an AWS account?</summary><p>No. HomeCloud creates its own users and access keys, and nothing is sent to AWS.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing. It is licensed under AGPL-3.0, every feature is in the open code, and there is no paid tier.</p></details>
+      <details><summary>Can several people share one server?</summary><p>Yes. Give each person an IAM user and limit what they can reach with policies. There are no quotas per user and no SSO yet, and administrators effectively control the host, so share it with people you trust.</p></details>
+      <details><summary>Can I use it for production?</summary><p>Use it for labs, internal tools and side projects that can tolerate downtime. It runs on one machine without failover, and the first release was in September 2026. Keep backups.</p></details>
+      <details><summary>How is it different from LocalStack or AWS Emulator?</summary><p>Those are made for test runs. HomeCloud covers fewer services, but it keeps your data, checks IAM on every call and has a built-in console. See <a href="/aws-emulators-compared/">the comparison</a>.</p></details>
+<!-- /faq -->
+    </div>
   </div>
 </section>
 
@@ -607,9 +687,17 @@ s3c := s3.<span class="f">NewFromConfig</span>(hc.<span class="f">AWSConfig</spa
     <nav aria-label="Product">
       <h2>Product</h2>
       <a href="/demo/">Demo console</a>
-      <a href="https://github.com/solinode/homecloud/tree/main/docs">Docs</a>
+      <a href="/docs/">Docs</a>
       <a href="https://github.com/solinode/homecloud/blob/main/CHANGELOG.md">Changelog</a>
-      <a href="https://github.com/solinode/homecloud/blob/main/docs/compatibility.md">Compatibility</a>
+      <a href="/docs/compatibility/">Compatibility</a>
+    </nav>
+    <nav aria-label="Use it for">
+      <h2>Use it for</h2>
+      <a href="/homelab-cloud/">Homelabs</a>
+      <a href="/research-lab-cloud/">Research labs</a>
+      <a href="/campus-private-cloud/">Colleges</a>
+      <a href="/terraform-local-aws/">Terraform</a>
+      <a href="/aws-integration-tests-ci/">CI</a>
     </nav>
     <nav aria-label="Community">
       <h2>Community</h2>

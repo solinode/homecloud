@@ -172,7 +172,8 @@ networking enabled (Settings > Resources > Network). They wait for the API and S
 the credentials with `homecloud aws-env` inside the container, and on stop remove
 everything labelled with the account HomeCloud created.
 
-Until the official image is published, build one from a checkout:
+The modules use `ghcr.io/solinode/homecloud`. To run their tests against your own changes, build an image
+from a checkout:
 
 ```sh
 docker build -f integrations/testdata/Dockerfile -t homecloud:test cli
@@ -197,15 +198,12 @@ eval "$(homecloud aws-env)"      # AWS_ENDPOINT_URL, keys, region
 aws s3 ls
 ```
 
-With Docker only, run the image the same way the testcontainers modules do. Until
-`ghcr.io/solinode/homecloud` is published, use the image built above (`homecloud:test`);
-afterwards, replace it with `ghcr.io/solinode/homecloud`:
+With Docker only, run the image the same way the testcontainers modules do:
 
 ```sh
-docker build -f integrations/testdata/Dockerfile -t homecloud:test cli
 docker run -d --name homecloud --network host \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  homecloud:test serve --data-dir /data --addr 127.0.0.1:18080
+  ghcr.io/solinode/homecloud:latest serve --data-dir /data --addr 127.0.0.1:18080
 until curl -fs http://127.0.0.1:18080/api/v1/health; do sleep 1; done
 docker exec homecloud homecloud aws-env      # credentials; the endpoint is http://localhost:18080
 ```
