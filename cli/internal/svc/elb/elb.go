@@ -30,6 +30,8 @@ const (
 	cTGs   = "elb_target_groups"
 	lbImg  = "nginx:1.27-alpine"
 	confIn = "/etc/nginx/conf.d/default.conf"
+
+	stateDeleting = "deleting"
 )
 
 type Rule struct {
@@ -398,7 +400,7 @@ func (s *Service) push(ctx context.Context, name string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	lb, err := store.Get[LoadBalancer](s.env.Store, cLBs, name)
-	if err != nil || lb.ContainerID == "" || lb.State == "provisioning" {
+	if err != nil || lb.ContainerID == "" || lb.State == "provisioning" || lb.State == stateDeleting {
 		return err // a load balancer being (re)provisioned picks the change up when it finishes
 	}
 	if err := s.env.Docker.CopyIn(ctx, lb.ContainerID, "/", s.files(lb), 0o600); err != nil {
@@ -422,15 +424,27 @@ func (s *Service) provision(lb LoadBalancer) {
 	s.pmu.Lock()
 	defer s.pmu.Unlock()
 	cur, err := store.Get[LoadBalancer](s.env.Store, cLBs, lb.Name)
-	if err != nil {
+	if err != nil || cur.State == stateDeleting {
 		return // deleted while waiting
 	}
 	lb = cur
+	// update changes the stored load balancer unless it is being deleted.
+	update := func(fn func(x *LoadBalancer)) error {
+		_, err := store.Update(s.env.Store, cLBs, lb.Name, func(x *LoadBalancer) error {
+			if x.State == stateDeleting || x.ARN != lb.ARN || !x.CreatedAt.Equal(lb.CreatedAt) {
+				return store.ErrNotFound
+			}
+			fn(x)
+			return nil
+		})
+		return err
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
 	fail := func(err error) {
-		log.Printf("elb: %s: %v", lb.Name, err)
-		_, _ = store.Update(s.env.Store, cLBs, lb.Name, func(x *LoadBalancer) error { x.State, x.StateReason = "failed", err.Error(); return nil })
+		if update(func(x *LoadBalancer) { x.State, x.StateReason = "failed", err.Error() }) == nil {
+			log.Printf("elb: %s: %v", lb.Name, err)
+		}
 	}
 	if lb.ContainerID != "" {
 		_ = s.env.Docker.Remove(lb.ContainerID)
@@ -455,7 +469,7 @@ func (s *Service) provision(lb LoadBalancer) {
 		fail(err)
 		return
 	}
-	if _, err := store.Update(s.env.Store, cLBs, lb.Name, func(x *LoadBalancer) error { x.ContainerID = cid; return nil }); err != nil {
+	if err := update(func(x *LoadBalancer) { x.ContainerID = cid }); err != nil {
 		_ = s.env.Docker.Remove(cid) // deleted while provisioning
 		return
 	}
@@ -468,10 +482,11 @@ func (s *Service) provision(lb LoadBalancer) {
 		fail(err)
 		return
 	}
-	_, _ = store.Update(s.env.Store, cLBs, lb.Name, func(x *LoadBalancer) error {
-		x.State, x.StateReason, x.PublicPorts = "active", "", s.env.Docker.PublishedPorts(cid)
-		return nil
-	})
+	published := s.env.Docker.PublishedPorts(cid)
+	if err := update(func(x *LoadBalancer) { x.State, x.StateReason, x.PublicPorts = "active", "", published }); err != nil {
+		_ = s.env.Docker.Remove(cid) // deleted while starting
+		return
+	}
 	// Redirects point at published host ports, which are only known now, and
 	// changes made while provisioning were skipped by push.
 	if err := s.push(ctx, lb.Name); err != nil {
@@ -787,7 +802,9 @@ func (s *Service) deleteLB(c *httpx.Ctx) (any, error) {
 }
 
 func (s *Service) deleteLBIn(name string) error {
-	lb, err := store.Get[LoadBalancer](s.env.Store, cLBs, name)
+	// Marking it first makes a provision in progress (a listener change
+	// recreates the container) remove its own container instead of storing it.
+	lb, err := store.Update(s.env.Store, cLBs, name, func(x *LoadBalancer) error { x.State = stateDeleting; return nil })
 	if err != nil {
 		return core.NotFound("load balancer", name)
 	}
@@ -805,7 +822,7 @@ func (s *Service) deleteLBIn(name string) error {
 // changeListeners edits listeners; port changes need a new container.
 func (s *Service) changeListeners(name string, recreate bool, fn func(lb *LoadBalancer) error) (any, error) {
 	before, err := store.Get[LoadBalancer](s.env.Store, cLBs, name)
-	if err != nil {
+	if err != nil || before.State == stateDeleting {
 		return nil, core.NotFound("load balancer", name)
 	}
 	lb, err := store.Update(s.env.Store, cLBs, name, fn)
@@ -816,13 +833,28 @@ func (s *Service) changeListeners(name string, recreate bool, fn func(lb *LoadBa
 		return nil, err
 	}
 	if recreate {
-		lb, _ = store.Update(s.env.Store, cLBs, name, func(x *LoadBalancer) error { x.State = "provisioning"; return nil })
+		lb, err = store.Update(s.env.Store, cLBs, name, func(x *LoadBalancer) error {
+			if x.State == stateDeleting {
+				return store.ErrNotFound
+			}
+			x.State = "provisioning"
+			return nil
+		})
+		if err != nil {
+			return nil, core.NotFound("load balancer", name)
+		}
 		go s.provision(lb)
 		return lb, nil
 	}
 	if err := s.push(context.Background(), name); err != nil {
 		// nginx rejected the configuration: restore the previous listeners.
-		_ = store.Put(s.env.Store, cLBs, name, before)
+		_, _ = store.Update(s.env.Store, cLBs, name, func(x *LoadBalancer) error {
+			if x.State == stateDeleting {
+				return store.ErrNotFound
+			}
+			*x = before
+			return nil
+		})
 		_ = s.push(context.Background(), name)
 		return nil, core.Errf(http.StatusBadRequest, "InvalidConfigurationRequest", "the load balancer rejected this change: %v", err)
 	}
@@ -1258,8 +1290,15 @@ func (s *Service) PrivateIP(name string) (string, bool) {
 // restart, and those whose container is gone (after `homecloud restore` onto a
 // host without the containers): a load balancer keeps no data of its own, so
 // a new container from its stored listeners, rules and address replaces it.
+// Deletes that were interrupted are finished.
 func (s *Service) Recover() {
 	for _, lb := range store.List[LoadBalancer](s.env.Store, cLBs) {
+		if lb.State == stateDeleting { // a delete that did not finish
+			if err := s.deleteLBIn(lb.Name); err != nil {
+				log.Printf("elb: %s: %v", lb.Name, err)
+			}
+			continue
+		}
 		gone := lb.State == "active" && (lb.ContainerID == "" || s.env.Docker.State(lb.ContainerID) == "missing")
 		if gone {
 			log.Printf("elb: %s: its container is gone; recreating it", lb.Name)
