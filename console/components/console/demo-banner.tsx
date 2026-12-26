@@ -6,7 +6,7 @@ import { toast } from "sonner"
 
 import { DEMO, DEMO_UNAVAILABLE_HREF, loadDemo } from "@/lib/api"
 
-const INSTALL_URL = "https://homecloud.pages.dev/#start"
+const INSTALL_URL = "https://homecloud.drk1rd.com/#start"
 const GITHUB_URL = "https://github.com/solinode/homecloud"
 
 /** DemoBanner is rendered above the top bar of every page in the static demo build. */

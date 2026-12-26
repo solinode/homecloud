@@ -1,7 +1,7 @@
 # HomeCloud
 
 <p align="center">
-  <a href="https://homecloud.pages.dev"><img src="docs/images/landing.png" alt="HomeCloud: your own AWS, on your hardware" width="100%"></a>
+  <a href="https://homecloud.drk1rd.com"><img src="docs/images/landing.png" alt="HomeCloud: your own AWS, on your hardware" width="100%"></a>
 </p>
 
 <p align="center">
@@ -17,8 +17,8 @@
 **A self-hosted, AWS-compatible cloud in one binary: point your real Terraform, AWS CLI and SDK code at it, and it runs on real containers and VMs on your machine.**
 
 <p align="center">
-  <a href="https://homecloud.pages.dev"><b>Website</b></a> ·
-  <a href="https://homecloud.pages.dev/demo/"><b>Live demo console</b></a> ·
+  <a href="https://homecloud.drk1rd.com"><b>Website</b></a> ·
+  <a href="https://homecloud.drk1rd.com/demo/"><b>Live demo console</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="docs/aws-compat.md"><b>AWS compatibility</b></a> ·
   <a href="docs/compatibility.md"><b>Terraform modules</b></a> ·
@@ -27,7 +27,7 @@
   <a href="https://discord.gg/pemra9uaC9"><b>Discord</b></a>
 </p>
 
-<p align="center"><b>Latest:</b> <a href="https://github.com/solinode/homecloud/releases/tag/v0.5.0">v0.5.0</a>: signed releases, safe upgrades with rollback, Prometheus metrics, Testcontainers for Java and Node.</p>
+<p align="center"><b>Latest:</b> <a href="https://github.com/solinode/homecloud/releases/tag/v0.6.0">v0.6.0</a>: fast VMs on Apple Silicon Macs, verified CDK and Pulumi support, more AWS operations.</p>
 
 - **Your AWS code, unchanged.** HomeCloud speaks the AWS wire protocols (SigV4, awsJson, awsQuery, REST). Set `AWS_ENDPOINT_URL` and the AWS CLI, boto3 and the Terraform AWS provider work against it, with IAM policies enforced as on AWS.
 - **Real compute, not mocks.** Lambda runs on AWS's official runtime images, RDS is a real PostgreSQL/MySQL/MariaDB, S3 is MinIO, EC2 instances are containers you can shell into or full VMs under QEMU/KVM, load balancers are nginx, security groups are iptables rules. Your integration tests hit the same kind of thing production does.
@@ -56,14 +56,14 @@ Built for **developers who want a real AWS-compatible target for local developme
 You need **Docker** (Docker Engine on Linux, Docker Desktop or OrbStack on macOS and Windows).
 
 ```bash
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh   # Linux / macOS
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh   # Linux / macOS
 homecloud serve
 ```
 
 <details><summary>Windows (PowerShell)</summary>
 
 ```powershell
-irm https://homecloud.pages.dev/scripts/install.ps1 | iex
+irm https://homecloud.drk1rd.com/scripts/install.ps1 | iex
 homecloud serve
 ```
 </details>
@@ -98,7 +98,7 @@ Other ways to install: build from source with Go 1.26+ and Node.js 22+ (`make`, 
 HomeCloud's own end-to-end job runs it on a stock GitHub Actions runner. The same pattern works for your tests:
 
 ```bash
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh
 nohup homecloud serve > homecloud.log 2>&1 &
 for i in $(seq 1 60); do curl -fsS localhost:8080/api/v1/health && break; sleep 2; done
 eval "$(homecloud aws-env)"
@@ -167,7 +167,7 @@ Overall limits: HomeCloud runs on **one Docker host** and serves **one region** 
 
 ## The console
 
-Built into the binary: run `homecloud serve` and open http://127.0.0.1:8080, or **[try the demo](https://homecloud.pages.dev/demo/)** in your browser (sample data, runs entirely client-side, nothing to install).
+Built into the binary: run `homecloud serve` and open http://127.0.0.1:8080, or **[try the demo](https://homecloud.drk1rd.com/demo/)** in your browser (sample data, runs entirely client-side, nothing to install).
 
 <table>
   <tr>
@@ -231,6 +231,7 @@ Releases are signed (from v0.5.0): the release workflow signs `checksums.txt` an
 
 - **Shipped in [0.4.0](https://github.com/solinode/homecloud/releases/tag/v0.4.0):** VM-backed EC2 instances (QEMU, KVM when available), the container image `ghcr.io/solinode/homecloud`, a GitHub Action and testcontainers modules for Go and Python, a nightly Terraform modules compatibility suite ([17 of 17 pass](docs/compatibility.md)), and fixes from two security audits ([platform](docs/security-audit-2026-10.md), [VM instances](docs/security-audit-vm-2026-10.md)).
 - **Shipped in [0.5.0](https://github.com/solinode/homecloud/releases/tag/v0.5.0):** signed releases (Sigstore) with SBOMs and build provenance, verified by the installer and `homecloud upgrade`; automatic backups before upgrades and `homecloud upgrade --rollback`; restores that bring back databases, caches, load balancers and instances on a new machine; Prometheus metrics and a system status page ([docs/monitoring.md](docs/monitoring.md)); Testcontainers modules for Java and Node.
+- **Shipped in [0.6.0](https://github.com/solinode/homecloud/releases/tag/v0.6.0):** VM instances at full speed on Apple Silicon Macs (Hypervisor.framework); CDK, Pulumi and the JavaScript, Go and Java SDKs verified end to end, with [examples](examples); more IAM, KMS, EventBridge, CloudWatch Logs and DynamoDB operations; and fixes for two bugs that could make Terraform wait 20 minutes and fail (SQS queue updates, and load balancers deleted right after a listener change).
 - **Next:** closing the AWS API gaps users hit most, passt networking for VMs on Ubuntu 24.04 hosts ([#90](https://github.com/solinode/homecloud/issues/90)), and multiple accounts with SSO for teams and classrooms.
 - **Planned:** multi-node clusters ([#55](https://github.com/solinode/homecloud/issues/55), [design](docs/design/multi-node.md)), edge compute and hardware integrations ([#56](https://github.com/solinode/homecloud/issues/56), [design](docs/design/edge.md)).
 

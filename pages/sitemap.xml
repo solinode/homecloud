@@ -1,49 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://homecloud.pages.dev/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <loc>https://homecloud.drk1rd.com/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/demo/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <loc>https://homecloud.drk1rd.com/demo/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/terraform-local-aws/</loc>
+    <loc>https://homecloud.drk1rd.com/terraform-local-aws/</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/localstack-alternative/</loc>
+    <loc>https://homecloud.drk1rd.com/localstack-alternative/</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/test-aws-lambda-locally/</loc>
+    <loc>https://homecloud.drk1rd.com/test-aws-lambda-locally/</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/self-hosted-s3-iam-lambda/</loc>
+    <loc>https://homecloud.drk1rd.com/self-hosted-s3-iam-lambda/</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/teach-aws-without-aws-account/</loc>
+    <loc>https://homecloud.drk1rd.com/teach-aws-without-aws-account/</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://homecloud.pages.dev/homecloud-vs-localstack/</loc>
+    <loc>https://homecloud.drk1rd.com/homecloud-vs-localstack/</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

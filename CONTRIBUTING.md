@@ -55,7 +55,7 @@ console/                Next.js web console (static export, embedded into the bi
 docs/                   user docs, AWS compatibility, architecture, designs
 examples/terraform/     end-to-end Terraform example
 scripts/                install scripts, smoke test, API doc generator
-pages/                  landing page and demo console (homecloud.pages.dev)
+pages/                  landing page and demo console (homecloud.drk1rd.com)
 ```
 
 ## Build and run

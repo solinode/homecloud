@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /files/
 
-Sitemap: https://homecloud.pages.dev/sitemap.xml
+Sitemap: https://homecloud.drk1rd.com/sitemap.xml

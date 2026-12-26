@@ -1,6 +1,6 @@
 #!/bin/sh
 # HomeCloud installer for Linux and macOS.
-#   curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh
+#   curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh
 # Set HOMECLOUD_VERSION (e.g. v0.1.0) to pin a release, INSTALL_DIR to change the target.
 # The download is checked against the release's SHA-256 checksums, and, when
 # cosign is installed, the checksums against the release's Sigstore signature.

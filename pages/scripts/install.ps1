@@ -1,5 +1,5 @@
 # HomeCloud installer for Windows (PowerShell 5+).
-#   irm https://homecloud.pages.dev/scripts/install.ps1 | iex
+#   irm https://homecloud.drk1rd.com/scripts/install.ps1 | iex
 # Set $env:HOMECLOUD_VERSION (e.g. v0.1.0) to pin a release.
 # The download is checked against the release's SHA-256 checksums, and, when
 # cosign is installed, the checksums against the release's Sigstore signature.

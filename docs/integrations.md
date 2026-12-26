@@ -189,7 +189,7 @@ The full image (`docker build -t homecloud:test .` from the repository root) wor
 With the binary (any CI with Docker, or a laptop):
 
 ```sh
-curl -fsSL https://homecloud.pages.dev/scripts/install.sh | sh
+curl -fsSL https://homecloud.drk1rd.com/scripts/install.sh | sh
 export HOMECLOUD_DATA_DIR=$(mktemp -d)
 homecloud serve --data-dir "$HOMECLOUD_DATA_DIR" > homecloud.log 2>&1 &
 until curl -fs http://127.0.0.1:8080/api/v1/health; do sleep 1; done
