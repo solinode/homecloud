@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **AI assistants can use HomeCloud through MCP.** `homecloud mcp setup` gives Claude, Cursor, VS Code and other assistants an IAM user of their own and prints how to connect them. They can list resources, read logs, explain an AccessDenied and call any of the 440 API operations; with `--allow-writes` also deploy stacks and functions. Read-only by default: changes, deletions and secret values each need a flag, and IAM denies them as well ([docs/mcp.md](docs/mcp.md)).
+- **The API describes itself as OpenAPI 3.1** at `/api/v1/openapi.json`, with the request body of every operation.
+- **`homecloud aws-env` says so when it prints the root key**, which bypasses IAM and so hides every missing permission. The note appears only in a terminal, not in scripts.
 - **`homecloud aws-env` also sets `AWS_DEFAULT_REGION`.** boto3 does not read `AWS_REGION`, so scripts without a region of their own failed with `NoRegionError`.
 
 ## 0.6.1 (2026-12-26)

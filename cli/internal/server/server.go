@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/homecloudhq/homecloud/cli/internal/apispec"
 	"github.com/homecloudhq/homecloud/cli/internal/awsapi"
 	"github.com/homecloudhq/homecloud/cli/internal/core"
 	"github.com/homecloudhq/homecloud/cli/internal/httpx"
@@ -361,6 +362,10 @@ func Run(ctx context.Context, cfg core.Config, opts Options) error {
 	started := time.Now()
 	op := newOps(cfg, dk, lambdaSvc, account, started)
 	op.Routes(rt)
+	mux.HandleFunc("GET /api/v1/openapi.json", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(apispec.Document)
+	})
 	mux.HandleFunc("GET /api/v1/health", func(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteJSON(w, 200, map[string]any{"status": "ok", "version": Version, "region": cfg.Region, "uptime_seconds": int(time.Since(started).Seconds())})
 	})
