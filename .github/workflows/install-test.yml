@@ -65,9 +65,21 @@ jobs:
         if: github.ref_type == 'tag'
         shell: bash
         run: |
-          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${HOMECLOUD_VERSION}/checksums.txt"
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${HOMECLOUD_VERSION}"
+          # Every file install.sh fetches: they do not all become available at once.
+          case "$(uname -s)-$(uname -m)" in
+            Linux-x86_64) archive=homecloud-linux-amd64.tar.gz ;;
+            Darwin-arm64) archive=homecloud-darwin-arm64.tar.gz ;;
+            *) echo "::error::no archive known for $(uname -sm)"; exit 1 ;;
+          esac
+          ready() {
+            for f in "$archive" checksums.txt checksums.txt.sigstore.json; do
+              curl -fsSLI -o /dev/null "$base/$f" || return 1
+            done
+          }
           for i in $(seq 1 60); do
-            curl -fsSLI -o /dev/null "$url" && exit 0
+            # Twice, as GitHub may serve a new file from one place before another.
+            ready && sleep 10 && ready && exit 0
             echo "waiting for ${HOMECLOUD_VERSION} to be published ($i/60)"; sleep 30
           done
           echo "::error::release ${HOMECLOUD_VERSION} was not published within 30 minutes"; exit 1
