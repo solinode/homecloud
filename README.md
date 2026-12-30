@@ -161,7 +161,7 @@ Run `homecloud aws-env` to get the environment variables. For Terraform, point t
 | Infrastructure as code | CloudFormation | AWS API | Change sets, updates with rollback; no nested stacks, custom resources or `AWS::Serverless` |
 | Audit | CloudTrail | AWS API | Every AWS-protocol call and every mutating or denied native call; trails deliver to S3 |
 
-Overall limits: HomeCloud runs on **one Docker host** and serves **one region** (`us-east-1`) and one account. Multi-node clusters are a [design](docs/design/multi-node.md) ([#55](https://github.com/solinode/homecloud/issues/55)), not a feature.
+Overall limits: HomeCloud runs on **one Docker host** and serves **one region** (`us-east-1`) and one account. Multi-node clusters are a [design](docs/design/multi-node.md), not a feature.
 
 ---
 
@@ -227,17 +227,6 @@ homecloud serve --addr 0.0.0.0:8080 --public-host homelab.tailnet.ts.net --tls-s
 HomeCloud needs the Docker socket, which is root-equivalent on the host: treat HomeCloud administrators as host administrators. The API binds to `127.0.0.1` by default. Findings and fixes from the audits are in [docs/security-audit-2026-10.md](docs/security-audit-2026-10.md) and [docs/security-audit-vm-2026-10.md](docs/security-audit-vm-2026-10.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 Releases are signed (from v0.5.0): the release workflow signs `checksums.txt` and the container image with Sigstore keyless signing, and publishes SPDX SBOMs and GitHub build provenance. `homecloud upgrade` verifies the signature before installing anything, the install scripts do when `cosign` is installed, and [SECURITY.md](SECURITY.md#verifying-releases) has the `cosign` and `gh attestation verify` commands to check a release yourself.
-
-## Roadmap
-
-- **Shipped in [0.4.0](https://github.com/solinode/homecloud/releases/tag/v0.4.0):** VM-backed EC2 instances (QEMU, KVM when available), the container image `ghcr.io/solinode/homecloud`, a GitHub Action and testcontainers modules for Go and Python, a nightly Terraform modules compatibility suite ([17 of 17 pass](docs/compatibility.md)), and fixes from two security audits ([platform](docs/security-audit-2026-10.md), [VM instances](docs/security-audit-vm-2026-10.md)).
-- **Shipped in [0.5.0](https://github.com/solinode/homecloud/releases/tag/v0.5.0):** signed releases (Sigstore) with SBOMs and build provenance, verified by the installer and `homecloud upgrade`; automatic backups before upgrades and `homecloud upgrade --rollback`; restores that bring back databases, caches, load balancers and instances on a new machine; Prometheus metrics and a system status page ([docs/monitoring.md](docs/monitoring.md)); Testcontainers modules for Java and Node.
-- **Shipped in [0.6.0](https://github.com/solinode/homecloud/releases/tag/v0.6.0):** VM instances at full speed on Apple Silicon Macs (Hypervisor.framework); CDK, Pulumi and the JavaScript, Go and Java SDKs verified end to end, with [examples](examples); more IAM, KMS, EventBridge, CloudWatch Logs and DynamoDB operations; and fixes for two bugs that could make Terraform wait 20 minutes and fail (SQS queue updates, and load balancers deleted right after a listener change). [0.6.1](https://github.com/solinode/homecloud/releases/tag/v0.6.1) fixes two rare timing bugs in container and load balancer startup.
-- **Shipped in [1.0.0](https://github.com/solinode/homecloud/releases/tag/v1.0.0):** an MCP server for AI assistants, limited by IAM ([docs/mcp.md](docs/mcp.md)); an OpenAPI 3.1 description of the API; and a stable 1.x: upgrades keep your data, CLI commands and API routes.
-- **Next:** closing the AWS API gaps users hit most, passt networking for VMs on Ubuntu 24.04 hosts ([#90](https://github.com/solinode/homecloud/issues/90)), and multiple accounts with SSO for teams and classrooms.
-- **Planned:** multi-node clusters ([#55](https://github.com/solinode/homecloud/issues/55), [design](docs/design/multi-node.md)), edge compute and hardware integrations ([#56](https://github.com/solinode/homecloud/issues/56), [design](docs/design/edge.md)).
-
-See the [open issues](https://github.com/solinode/homecloud/issues) for everything planned.
 
 ## Contributing
 
