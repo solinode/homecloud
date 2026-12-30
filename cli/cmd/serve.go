@@ -7,11 +7,13 @@ import (
 	"io"
 	"log"
 	"net"
+	"net/http"
 	"os"
 	"os/signal"
 	"path/filepath"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/homecloudhq/homecloud/cli/internal/client"
 	"github.com/homecloudhq/homecloud/cli/internal/core"
@@ -187,11 +189,34 @@ credentials, so AWS tools work against HomeCloud:
 					fmt.Printf("export %s=%q\n", v[0], v[1])
 				}
 			}
+			if st, err := os.Stderr.Stat(); err == nil && st.Mode()&os.ModeCharDevice != 0 {
+				warnRootKey(os.Stderr, p)
+			}
 			return nil
 		},
 	}
 	awsEnv.Flags().BoolVar(&fish, "fish", false, "print fish shell syntax")
 	RootCmd.AddCommand(awsEnv)
+}
+
+// warnRootKey tells people at a terminal that they are about to use the root
+// key: as in AWS it bypasses IAM, so a missing permission never shows.
+func warnRootKey(w io.Writer, p client.Profile) {
+	c := client.Client{P: p, HTTP: &http.Client{Timeout: 2 * time.Second}}
+	if p.CAFile != "" {
+		if full, err := client.New(); err == nil {
+			c.HTTP.Transport = full.HTTP.Transport
+		}
+	}
+	if _, root, err := whoami(&c); err != nil || !root {
+		return
+	}
+	fmt.Fprint(w, `note: this is the root key, which bypasses IAM, so nothing is ever denied.
+To test permissions, use a user's key instead:
+  homecloud iam create-user dev --policy ReadOnlyAccess
+  homecloud iam create-access-key dev
+and export its AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
+`)
 }
 
 // mergeConfig loads the saved config, applies explicitly set flags and saves the result.

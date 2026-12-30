@@ -46,6 +46,9 @@ jobs:
       # AWS compatibility tests drive the real AWS CLI (preinstalled on the runner) and boto3.
       - run: pip install boto3 cryptography pycognito && aws --version
       - run: go vet ./...
+      - name: API reference is up to date
+        working-directory: .
+        run: make api-docs && git diff --exit-code -- docs/api.md cli/internal/apispec || { echo "::error::run make api-docs and commit the result"; exit 1; }
       - run: go test -race -timeout 30m -coverprofile=coverage.out -covermode=atomic ./...
         env:
           HC_TEST_PYTHON: python3

@@ -122,6 +122,33 @@ defer "hc api DELETE /api/v1/cognito/user-pools/$POOL"
 CLIENT=$(json cognito create-client "$POOL" web | field "['id']")
 check "sign-in issues tokens" bash -c "$HC cognito create-user $POOL alice --password 'passw0rd123' >/dev/null && $HC cognito login $POOL alice passw0rd123 --client $CLIENT | grep -q id_token"
 
+if [ ! -e "${HOMECLOUD_DATA_DIR:-$HOME/.homecloud}/mcp.json" ]; then # else it is in use
+echo "MCP"
+defer "hc mcp remove"
+mcp() { # mcp TOOL JSON-ARGUMENTS: one tool call over stdio, as an assistant makes it
+  python3 - "$HC" "$@" <<'EOF'
+import json, subprocess, sys
+p = subprocess.Popen([sys.argv[1], "mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+def rpc(id, method, params):
+    p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": id, "method": method, "params": params}) + "\n"); p.stdin.flush()
+    while (m := json.loads(p.stdout.readline())).get("id") != id: pass
+    return m["result"]
+rpc(1, "initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "smoke", "version": "1"}})
+p.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+r = rpc(2, "tools/call", {"name": sys.argv[2], "arguments": json.loads(sys.argv[3])})
+p.stdin.close()
+print(r["content"][0]["text"])
+sys.exit(1 if r.get("isError") else 0)
+EOF
+}
+check "mcp setup" hc mcp setup --user $RUN-mcp
+check "mcp lists users" bash -c "$(declare -f mcp); HC=$HC; mcp list_resources '{\"kind\":\"user\"}' | grep -q $RUN-mcp"
+check "mcp is read-only" bash -c "$(declare -f mcp); HC=$HC; ! mcp call_api '{\"operation\":\"postSqsQueues\",\"body\":{\"name\":\"$RUN-no\"}}'"
+check "mcp setup --allow-writes" hc mcp setup --user $RUN-mcp --allow-writes
+defer "hc cfn delete $RUN-mcpstack"
+check "mcp deploys a stack" bash -c "$(declare -f mcp); HC=$HC; mcp deploy_stack '{\"name\":\"$RUN-mcpstack\",\"template\":\"Resources: {Q: {Type: AWS::SQS::Queue}}\"}' | grep -q CREATE_COMPLETE"
+fi
+
 if [ "${SMOKE_DATABASES:-1}" = 1 ]; then
   echo "RDS"
   defer "hc rds delete $RUN-db"

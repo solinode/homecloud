@@ -6,7 +6,7 @@ PLATFORMS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 win
 DIST := dist
 WEB := cli/internal/web/dist
 
-.PHONY: all build console demo site test vet release clean dev
+.PHONY: all build console demo site api-docs test vet release clean dev
 
 all: console build
 
@@ -29,6 +29,11 @@ demo:
 	cd console && npm ci && npm run build:demo
 	rm -rf pages/demo && mkdir -p pages/demo
 	cp -R console/.next-demo/. pages/demo/
+
+## api-docs: regenerate the API reference (docs/api.md) and the OpenAPI file from the routes
+api-docs:
+	python3 scripts/gen-api-docs.py
+	cd scripts/apigen && go run .
 
 test:
 	cd cli && go test ./...
