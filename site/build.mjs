@@ -253,6 +253,7 @@ const docs = [
   ['aws-compat', 'AWS compatibility reference', 'Which AWS services and operations HomeCloud supports, how the CLI and SDKs connect, and where it differs from AWS.', 'Every service and operation, with the differences from AWS.'],
   ['compatibility', 'Terraform module compatibility', 'Nightly results of popular terraform-aws-modules run against HomeCloud: apply, a real check, a clean re-plan and destroy.', 'Which terraform-aws-modules pass, tested nightly.'],
   ['integrations', 'Tests and CI', 'Use HomeCloud in tests and CI: the GitHub Action, Testcontainers for Go, Python, Java and Node, or the plain binary.', 'The GitHub Action, Testcontainers, or the plain binary.'],
+  ['mcp', 'AI assistants (MCP)', 'Connect Claude, Cursor, VS Code and other AI assistants to HomeCloud over MCP: setup, permissions, tools and limits.', 'Connect Claude, Cursor or VS Code, and decide what they may do.'],
   ['monitoring', 'Monitoring', 'Monitor HomeCloud with Prometheus and Grafana: the metrics it exposes, scrape configs, a dashboard and alert rules.', 'Prometheus metrics, a Grafana dashboard and alert rules.'],
   ['architecture', 'Architecture', 'How HomeCloud works inside: the request path, where state lives, what runs behind each service, and its limits.', 'What runs behind each service, and the limits.'],
   ['api', 'API reference', "HomeCloud's native REST API: every route and the IAM action that guards it, next to the AWS APIs it also speaks.", 'Every native route and the IAM action that guards it.'],

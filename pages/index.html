@@ -36,7 +36,7 @@
   gtag('js', new Date());
   gtag('config', 'G-SW07QRM18M');
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HomeCloud","description":"An open-source, self-hosted cloud that speaks the AWS APIs. Point Terraform, the AWS CLI and the SDKs at it; Lambda, RDS, EC2 and about 30 other services run as real containers and VMs on your own machine.","url":"https://homecloud.drk1rd.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"0.6.1","license":"https://www.gnu.org/licenses/agpl-3.0.html","downloadUrl":"https://github.com/solinode/homecloud/releases/latest","codeRepository":"https://github.com/solinode/homecloud","image":"https://homecloud.drk1rd.com/images/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Solinode","url":"https://github.com/solinode"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HomeCloud","description":"An open-source, self-hosted cloud that speaks the AWS APIs. Point Terraform, the AWS CLI and the SDKs at it; Lambda, RDS, EC2 and about 30 other services run as real containers and VMs on your own machine.","url":"https://homecloud.drk1rd.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"1.0.0","license":"https://www.gnu.org/licenses/agpl-3.0.html","downloadUrl":"https://github.com/solinode/homecloud/releases/latest","codeRepository":"https://github.com/solinode/homecloud","image":"https://homecloud.drk1rd.com/images/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Solinode","url":"https://github.com/solinode"}}</script>
 <!-- faq-ld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is HomeCloud?","acceptedAnswer":{"@type":"Answer","text":"An open-source server that speaks the AWS APIs and runs on your own machine. It offers about 30 services, such as storage, databases, functions, queues, instances and IAM, as real containers and VMs, with a web console."}},{"@type":"Question","name":"Is it an emulator or a private cloud?","acceptedAnswer":{"@type":"Answer","text":"It is a private cloud that you can also test against. State stays on disk, people sign in with their own users, and it is built to be left running. The same API makes it useful for Terraform, CI and learning."}},{"@type":"Question","name":"What do I need to run it?","acceptedAnswer":{"@type":"Answer","text":"A Linux, macOS or Windows machine with Docker. 2 vCPUs and 4 GB of memory are enough to try it, and 4 or more vCPUs with 8 to 16 GB are comfortable. It runs on amd64 and arm64."}},{"@type":"Question","name":"Do I need an AWS account?","acceptedAnswer":{"@type":"Answer","text":"No. HomeCloud creates its own users and access keys, and nothing is sent to AWS."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. It is licensed under AGPL-3.0, every feature is in the open code, and there is no paid tier."}},{"@type":"Question","name":"Can several people share one server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Give each person an IAM user and limit what they can reach with policies. There are no quotas per user and no SSO yet, and administrators effectively control the host, so share it with people you trust."}},{"@type":"Question","name":"Can I use it for production?","acceptedAnswer":{"@type":"Answer","text":"Use it for labs, internal tools and side projects that can tolerate downtime. It runs on one machine without failover, and the first release was in September 2026. Keep backups."}},{"@type":"Question","name":"How is it different from LocalStack or AWS Emulator?","acceptedAnswer":{"@type":"Answer","text":"Those are made for test runs. HomeCloud covers fewer services, but it keeps your data, checks IAM on every call and has a built-in console. See the comparison."}}]}</script>
 <!-- /faq-ld -->
@@ -87,9 +87,9 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <a class="pill" href="https://github.com/solinode/homecloud/releases/tag/v0.6.1">
-      <span class="pill-tag">v0.6.1</span>
-      <span class="pill-text">Fast VMs on Apple Silicon, CDK and Pulumi verified</span>
+    <a class="pill" href="https://github.com/solinode/homecloud/releases/tag/v1.0.0">
+      <span class="pill-tag">v1.0.0</span>
+      <span class="pill-text">Connect Claude, Cursor and other AI assistants</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
@@ -636,6 +636,7 @@ s3c := s3.<span class="f">NewFromConfig</span>(hc.<span class="f">AWSConfig</spa
     </ul>
     <h3 class="guide-group">Build and test without AWS</h3>
     <ul class="guide-grid reveal">
+  <li><a href="/ai-agents-local-aws/"><b>Give an AI agent its own AWS</b><span>Connect Claude or Cursor over MCP. IAM limits it, and no AWS account is at risk.</span></a></li>
   <li><a href="/terraform-local-aws/"><b>Run Terraform against a local AWS</b><span>The provider block, path-style S3, a full example stack and the modules that pass.</span></a></li>
   <li><a href="/test-iam-policies-locally/"><b>Test IAM policies locally</b><span>Allowed calls work, the rest return AccessDenied, and CloudTrail shows why.</span></a></li>
   <li><a href="/aws-integration-tests-ci/"><b>AWS integration tests in CI, without an AWS account</b><span>A GitHub Action, Testcontainers or the plain binary. No cloud credentials needed.</span></a></li>

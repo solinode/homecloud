@@ -35,7 +35,7 @@
   gtag('js', new Date());
   gtag('config', 'G-SW07QRM18M');
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/#article","headline":"Run AWS CDK and Pulumi locally","description":"Deploy CDK and Pulumi stacks to your own machine: cdk bootstrap, deploy, diff and destroy, and pulumi up, with real queues, tables and functions.","url":"https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/","inLanguage":"en","dateModified":"2026-12-26","author":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.drk1rd.com/","logo":{"@type":"ImageObject","url":"https://homecloud.drk1rd.com/images/apple-touch-icon.png"}},"publisher":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.drk1rd.com/","logo":{"@type":"ImageObject","url":"https://homecloud.drk1rd.com/images/apple-touch-icon.png"}},"about":{"@type":"SoftwareApplication","name":"HomeCloud","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"0.6.1","url":"https://homecloud.drk1rd.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},"image":"https://homecloud.drk1rd.com/images/og/aws-cdk-pulumi-locally.jpg"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a wrapper such as cdklocal?","acceptedAnswer":{"@type":"Answer","text":"No. The normal cdk command works, because it reads AWS_ENDPOINT_URL like the AWS CLI does."}},{"@type":"Question","name":"Why does CDK need HTTPS?","acceptedAnswer":{"@type":"Answer","text":"The bucket that cdk bootstrap creates has a policy that denies requests without TLS, and HomeCloud enforces it. --tls-self-signed is enough."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HomeCloud","item":"https://homecloud.drk1rd.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://homecloud.drk1rd.com/guides/"},{"@type":"ListItem","position":3,"name":"Run AWS CDK and Pulumi locally","item":"https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/#article","headline":"Run AWS CDK and Pulumi locally","description":"Deploy CDK and Pulumi stacks to your own machine: cdk bootstrap, deploy, diff and destroy, and pulumi up, with real queues, tables and functions.","url":"https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/","inLanguage":"en","dateModified":"2026-12-26","author":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.drk1rd.com/","logo":{"@type":"ImageObject","url":"https://homecloud.drk1rd.com/images/apple-touch-icon.png"}},"publisher":{"@type":"Organization","name":"HomeCloud","url":"https://homecloud.drk1rd.com/","logo":{"@type":"ImageObject","url":"https://homecloud.drk1rd.com/images/apple-touch-icon.png"}},"about":{"@type":"SoftwareApplication","name":"HomeCloud","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"1.0.0","url":"https://homecloud.drk1rd.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},"image":"https://homecloud.drk1rd.com/images/og/aws-cdk-pulumi-locally.jpg"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a wrapper such as cdklocal?","acceptedAnswer":{"@type":"Answer","text":"No. The normal cdk command works, because it reads AWS_ENDPOINT_URL like the AWS CLI does."}},{"@type":"Question","name":"Why does CDK need HTTPS?","acceptedAnswer":{"@type":"Answer","text":"The bucket that cdk bootstrap creates has a policy that denies requests without TLS, and HomeCloud enforces it. --tls-self-signed is enough."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HomeCloud","item":"https://homecloud.drk1rd.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://homecloud.drk1rd.com/guides/"},{"@type":"ListItem","position":3,"name":"Run AWS CDK and Pulumi locally","item":"https://homecloud.drk1rd.com/aws-cdk-pulumi-locally/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -93,7 +93,7 @@
       <p class="eyebrow">Guide · CDK and Pulumi</p>
       <h1>Run AWS CDK and Pulumi locally</h1>
       <p class="lead">The stock CDK CLI and the standard <code>@pulumi/aws</code> provider work against HomeCloud. You deploy the same stack, look at it in a console, and throw it away.</p>
-      <p class="g-meta"><span>HomeCloud v0.6.1</span><span>Updated 2026-12-26</span><span>2 min read</span></p>
+      <p class="g-meta"><span>HomeCloud v1.0.0</span><span>Updated 2026-12-26</span><span>2 min read</span></p>
     </div>
   </header>
 
@@ -172,12 +172,12 @@
     <section class="related" aria-labelledby="related-h">
       <h2 id="related-h">More guides</h2>
       <ul class="guide-grid">
+  <li><a href="/ai-agents-local-aws/"><b>Give an AI agent its own AWS</b><span>Connect Claude or Cursor over MCP. IAM limits it, and no AWS account is at risk.</span></a></li>
   <li><a href="/terraform-local-aws/"><b>Run Terraform against a local AWS</b><span>The provider block, path-style S3, a full example stack and the modules that pass.</span></a></li>
   <li><a href="/test-iam-policies-locally/"><b>Test IAM policies locally</b><span>Allowed calls work, the rest return AccessDenied, and CloudTrail shows why.</span></a></li>
   <li><a href="/aws-integration-tests-ci/"><b>AWS integration tests in CI, without an AWS account</b><span>A GitHub Action, Testcontainers or the plain binary. No cloud credentials needed.</span></a></li>
   <li><a href="/test-aws-lambda-locally/"><b>Test AWS Lambda locally with real containers</b><span>AWS's runtime images, invoked with the AWS CLI or boto3, with SQS triggers and logs.</span></a></li>
   <li><a href="/local-dynamodb/"><b>Run DynamoDB locally</b><span>Indexes, transactions, PartiQL, TTL, and streams that trigger functions.</span></a></li>
-  <li><a href="/local-sqs-sns/"><b>Run SQS and SNS locally</b><span>Fan-out, filter policies, retries and dead-letter queues you can watch happen.</span></a></li>
       </ul>
     </section>
   </div>

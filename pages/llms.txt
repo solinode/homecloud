@@ -17,6 +17,7 @@ Limits: one Docker host, one region (us-east-1), one account, no per-user quotas
 
 ## Build and test without AWS
 
+- [Give an AI agent its own AWS](https://homecloud.drk1rd.com/ai-agents-local-aws/): Connect Claude or Cursor over MCP. IAM limits it, and no AWS account is at risk.
 - [Run Terraform against a local AWS](https://homecloud.drk1rd.com/terraform-local-aws/): The provider block, path-style S3, a full example stack and the modules that pass.
 - [Test IAM policies locally](https://homecloud.drk1rd.com/test-iam-policies-locally/): Allowed calls work, the rest return AccessDenied, and CloudTrail shows why.
 - [AWS integration tests in CI, without an AWS account](https://homecloud.drk1rd.com/aws-integration-tests-ci/): A GitHub Action, Testcontainers or the plain binary. No cloud credentials needed.
@@ -38,6 +39,7 @@ Limits: one Docker host, one region (us-east-1), one account, no per-user quotas
 - [AWS compatibility reference](https://homecloud.drk1rd.com/docs/aws-compat/): Every service and operation, with the differences from AWS.
 - [Terraform module compatibility](https://homecloud.drk1rd.com/docs/compatibility/): Which terraform-aws-modules pass, tested nightly.
 - [Tests and CI](https://homecloud.drk1rd.com/docs/integrations/): The GitHub Action, Testcontainers, or the plain binary.
+- [AI assistants (MCP)](https://homecloud.drk1rd.com/docs/mcp/): Connect Claude, Cursor or VS Code, and decide what they may do.
 - [Monitoring](https://homecloud.drk1rd.com/docs/monitoring/): Prometheus metrics, a Grafana dashboard and alert rules.
 - [Architecture](https://homecloud.drk1rd.com/docs/architecture/): What runs behind each service, and the limits.
 - [API reference](https://homecloud.drk1rd.com/docs/api/): Every native route and the IAM action that guards it.
