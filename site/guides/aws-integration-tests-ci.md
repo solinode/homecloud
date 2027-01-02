@@ -97,4 +97,4 @@ There are modules for Go, Python, Java and Node.js. [Tests and CI](/docs/integra
 
 - **Use a user with few permissions**, not the root key. IAM is enforced, so the tests also cover your policies. See [Test IAM policies locally](/test-iam-policies-locally/).
 - **Test the parts that break**: retries, dead-letter queues, migrations against a real PostgreSQL, a function's timeout.
-- **Pin a version** (`version: v1.0.0`) if you want updates to be a decision.
+- **Pin a version** (`version: v1.0.1`) if you want updates to be a decision.

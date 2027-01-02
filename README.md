@@ -26,7 +26,7 @@ Run it as your own cloud for a [homelab](https://homecloud.drk1rd.com/homelab-cl
   <a href="docs/comparison.md"><b>vs. LocalStack, moto, MinIO…</b></a>
 </p>
 
-<p align="center"><b>Latest:</b> <a href="https://github.com/solinode/homecloud/releases/tag/v1.0.0">v1.0.0</a>: connect Claude, Cursor and other AI assistants (<a href="docs/mcp.md">MCP</a>), and an OpenAPI description of the whole API.</p>
+<p align="center"><b>Latest:</b> <a href="https://github.com/solinode/homecloud/releases/tag/v1.0.1">v1.0.1</a>: connect Claude, Cursor and other AI assistants (<a href="docs/mcp.md">MCP</a>), and an OpenAPI description of the whole API.</p>
 
 - **Your AWS code, unchanged.** HomeCloud speaks the AWS wire protocols (SigV4, awsJson, awsQuery, REST). Set `AWS_ENDPOINT_URL` and the AWS CLI, boto3 and the Terraform AWS provider work against it, with IAM policies enforced as on AWS.
 - **Real compute, not mocks.** Lambda runs on AWS's official runtime images, RDS is a real PostgreSQL/MySQL/MariaDB, S3 is MinIO, EC2 instances are containers you can shell into or full VMs under QEMU/KVM, load balancers are nginx, security groups are iptables rules. Your integration tests hit the same kind of thing production does.
