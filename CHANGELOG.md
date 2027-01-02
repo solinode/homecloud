@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.1 (2027-01-02)
+
+- **Load balancers recover from a failed start.** Creating a load balancer or adding a listener makes a new container; when Docker refused for a moment (an address, name or port not free yet), the load balancer stayed down for good. HomeCloud now tries again for about a minute, and once more when the server restarts.
+
 ## 1.0.0 (2026-12-30)
 
 AI assistants can now use your HomeCloud, the API describes itself, and the version number makes a promise: within 1.x, an upgrade keeps your data, and the documented CLI commands and API routes keep working.
