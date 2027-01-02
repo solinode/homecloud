@@ -135,7 +135,10 @@ for s in "${SCENARIOS[@]}"; do
   elif step "$log" "$TF" -chdir="$run" apply -no-color -auto-approve; then
     apply=pass
     if [ -x "$run/check.sh" ]; then
-      if (cd "$run" && TF="$TF" ./check.sh) >>"$log" 2>&1; then check=pass; else check=fail; notes="check: $(tail -1 "$log" | cut -c1-200)"; fi
+      if (cd "$run" && TF="$TF" ./check.sh) >>"$log" 2>&1; then check=pass; else
+        check=fail; notes="check: $(tail -1 "$log" | cut -c1-200)"
+        { echo "--- containers"; docker ps -a --filter "label=homecloud.account=$ACCOUNT" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'; } >>"$log" 2>&1
+      fi
     fi
     echo "--- plan (must show no changes)" >>"$log"
     plan=$run/plan.out
@@ -163,6 +166,9 @@ for s in "${SCENARIOS[@]}"; do
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$s" "$apply" "$check" "$idem" "$destroy" "$secs" "$notes" >>"$RESULTS"
   printf '   apply=%s check=%s idempotent=%s destroy=%s (%ss) %s\n' "$apply" "$check" "$idem" "$destroy" "$secs" "$notes"
 done
+
+# The server's own log says why something failed (without the one-time password it prints).
+if [ -f "$WORK/serve.log" ]; then sed 's/password: .*/password: (hidden)/' "$WORK/serve.log" >"$LOGS/homecloud-server.log"; fi
 
 # Exits non-zero when any scenario that ran failed a step.
 python3 "$ROOT/compat/report.py" "$RESULTS" "$OUT" "$("$TF" version | head -1)"

@@ -419,40 +419,71 @@ func (s *Service) push(ctx context.Context, name string) error {
 	return nil
 }
 
-// provision (re)creates the load balancer container; listener ports are fixed at creation.
+// provisionRetries are the pauses between attempts to create a load balancer's
+// container. Docker refuses now and then for a moment: the old container's
+// address, name or port is not free yet, or an image registry does not answer.
+var provisionRetries = []time.Duration{time.Second, 2 * time.Second, 4 * time.Second, 8 * time.Second, 15 * time.Second, 30 * time.Second}
+
+// provision (re)creates the load balancer container, trying again when Docker
+// fails: nothing else would, and the load balancer would stay down.
 func (s *Service) provision(lb LoadBalancer) {
+	for n := 0; ; n++ {
+		err := s.provisionOnce(lb, n > 0)
+		if err == nil {
+			return
+		}
+		last := n == len(provisionRetries)
+		cur, uerr := s.updateIf(lb, func(x *LoadBalancer) {
+			x.State, x.StateReason = "provisioning", err.Error()
+			if last {
+				x.State = "failed"
+			}
+		})
+		if uerr != nil {
+			return // deleted
+		}
+		if last {
+			log.Printf("elb: %s: %v; giving up", cur.Name, err)
+			return
+		}
+		log.Printf("elb: %s: %v; trying again in %s", cur.Name, err, provisionRetries[n])
+		time.Sleep(provisionRetries[n])
+	}
+}
+
+// updateIf changes the stored load balancer unless it is being deleted or was
+// replaced by a new one of the same name.
+func (s *Service) updateIf(lb LoadBalancer, fn func(x *LoadBalancer)) (LoadBalancer, error) {
+	return store.Update(s.env.Store, cLBs, lb.Name, func(x *LoadBalancer) error {
+		if x.State == stateDeleting || x.ARN != lb.ARN || !x.CreatedAt.Equal(lb.CreatedAt) {
+			return store.ErrNotFound
+		}
+		fn(x)
+		return nil
+	})
+}
+
+// provisionOnce makes one attempt; listener ports are fixed when the container
+// is created. It returns nil when there is nothing left to do: the load
+// balancer is up, or gone, or (for a retry) another change has brought it up.
+func (s *Service) provisionOnce(lb LoadBalancer, retry bool) error {
 	s.pmu.Lock()
 	defer s.pmu.Unlock()
 	cur, err := store.Get[LoadBalancer](s.env.Store, cLBs, lb.Name)
-	if err != nil || cur.State == stateDeleting {
-		return // deleted while waiting
+	if err != nil || cur.State == stateDeleting || !cur.CreatedAt.Equal(lb.CreatedAt) || retry && cur.State != "provisioning" {
+		return nil
 	}
 	lb = cur
-	// update changes the stored load balancer unless it is being deleted.
-	update := func(fn func(x *LoadBalancer)) error {
-		_, err := store.Update(s.env.Store, cLBs, lb.Name, func(x *LoadBalancer) error {
-			if x.State == stateDeleting || x.ARN != lb.ARN || !x.CreatedAt.Equal(lb.CreatedAt) {
-				return store.ErrNotFound
-			}
-			fn(x)
-			return nil
-		})
-		return err
-	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
-	fail := func(err error) {
-		if update(func(x *LoadBalancer) { x.State, x.StateReason = "failed", err.Error() }) == nil {
-			log.Printf("elb: %s: %v", lb.Name, err)
-		}
-	}
 	if lb.ContainerID != "" {
-		_ = s.env.Docker.Remove(lb.ContainerID)
+		if err := s.env.Docker.Remove(lb.ContainerID); err != nil {
+			return fmt.Errorf("remove the previous container: %w", err)
+		}
 	}
 	v, err := s.vpc.GetVPC(lb.VpcID)
 	if err != nil {
-		fail(err)
-		return
+		return err
 	}
 	var ports []runtime.Port
 	if lb.Scheme == "internet-facing" {
@@ -466,33 +497,34 @@ func (s *Service) provision(lb LoadBalancer) {
 		MemoryMB: 256, NanoCPUs: 1e9,
 	})
 	if err != nil {
-		fail(err)
-		return
+		return err
 	}
-	if err := update(func(x *LoadBalancer) { x.ContainerID = cid }); err != nil {
+	if _, err := s.updateIf(lb, func(x *LoadBalancer) { x.ContainerID = cid }); err != nil {
 		_ = s.env.Docker.Remove(cid) // deleted while provisioning
-		return
+		return nil
 	}
 	lb.ContainerID = cid
 	if err := s.env.Docker.CopyIn(ctx, cid, "/", s.files(lb), 0o600); err != nil {
-		fail(err)
-		return
+		return err
 	}
 	if err := s.env.Docker.Start(cid); err != nil {
-		fail(err)
-		return
+		return err
 	}
 	s.waitServing(ctx, cid)
 	published := s.env.Docker.PublishedPorts(cid)
-	if err := update(func(x *LoadBalancer) { x.State, x.StateReason, x.PublicPorts = "active", "", published }); err != nil {
+	if len(published) < len(ports) {
+		return fmt.Errorf("Docker published %d of %d listener ports", len(published), len(ports))
+	}
+	if _, err := s.updateIf(lb, func(x *LoadBalancer) { x.State, x.StateReason, x.PublicPorts = "active", "", published }); err != nil {
 		_ = s.env.Docker.Remove(cid) // deleted while starting
-		return
+		return nil
 	}
 	// Redirects point at published host ports, which are only known now, and
 	// changes made while provisioning were skipped by push.
 	if err := s.push(ctx, lb.Name); err != nil {
 		log.Printf("elb: %s: %v", lb.Name, err)
 	}
+	return nil
 }
 
 // waitServing waits until nginx has read its configuration, which is when it
@@ -1319,6 +1351,10 @@ func (s *Service) Recover() {
 				log.Printf("elb: %s: %v", lb.Name, err)
 			}
 			continue
+		}
+		if lb.State == "failed" { // a restart is a good moment to try again
+			_, _ = s.updateIf(lb, func(x *LoadBalancer) { x.State = "provisioning" })
+			lb.State = "provisioning"
 		}
 		gone := lb.State == "active" && (lb.ContainerID == "" || s.env.Docker.State(lb.ContainerID) == "missing")
 		if gone {
